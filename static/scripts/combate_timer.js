@@ -26,7 +26,6 @@ function startCrono() {
 }
 
 function stopCrono() {
-    console.log("sotpeed")
     playerReady = true;
 }
 

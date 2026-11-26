@@ -54,7 +54,7 @@ function configUserView() {
 }
 
 async function gameFlow() {
-    console.log(game_state['phase'])
+    //console.log(game_state['phase'])
     if (game_state['phase'] == "pre_game") {
         await shuffle_animation();
         if (game_state.host == userId){
@@ -85,6 +85,14 @@ async function gameFlow() {
 function get_description(cardData){
     text = COMBAT_TIPS[cardData.classe]
     text = text + "\n"
+    if (cardData.raridade == 'mitico' || cardData.raridade == "ultra"){
+        text = text + COMBAT_TIPS[cardData.raridade]
+        text = text + "\n"
+    }
+    if (cardData.icon_ref != false){
+        text = text + COMBAT_TIPS[cardData.icon_ref]
+        text = text + "\n"
+    }
     text = text + COMBAT_TIPS[cardData.subclasse]
     text = text + "."
     return text
@@ -101,7 +109,7 @@ function update_life() {
 
 // CARDS SELECTS ===============================
 function enableCardSelection() {
-    const cards = document.querySelectorAll(".card");
+    const cards = document.querySelectorAll(".hand .card");
     cards.forEach(card => {
         card.onclick = () => {
             // evita múltiplos cliques
@@ -139,7 +147,6 @@ function disableCardSelection() {
 // ELEMENTOS VISUAIS ============================
 function createCardElement(cardData) {
     const card = document.createElement("div");
-    console.log(cardData)
     // classes da carta
     card.classList.add(
         "card",
@@ -155,8 +162,13 @@ function createCardElement(cardData) {
         <div class="card-nome">
             ${cardData.carta_nome}
         </div>
-
+  
         <div class="card-img">
+        ${cardData.icon_ref ? `
+            <div class="icon_ref" data-tooltip="${cardData.icon_ref}">
+                <img src="${STATIC_URL}icons/${cardData.icon_ref}" loading="lazy">
+            </div> 
+        ` : ''}
             <img src="${STATIC_URL}images/${cardData.carta_img}" alt="${cardData.carta_nome}">
         </div>
 

@@ -241,7 +241,6 @@ async function drop_cards_animation() {
 }
 
 function showBattleChange(targetElement, changeData) {
-    console.log(changeData)
     const number = document.createElement("div");
     number.classList.add("floating-number");
     // tipo
