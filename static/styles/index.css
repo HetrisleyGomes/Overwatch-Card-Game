@@ -41,9 +41,24 @@
     } & span {
         z-index: 5;
         text-shadow: #000 1px 1px;
+    } & .shield_streak_box {
+        background-color: var(--darkest-color);
+        border-radius: 4px;
+        width: 40px;
+        height: 14px;
+        top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
     }
-}
 
+}
+.shield_streak_box img {
+    width: 10px;
+    height: 10px;
+    position: relative;
+    bottom: auto;
+}
 
 .subhead-event {
     background-color: var(--main-light-color);
