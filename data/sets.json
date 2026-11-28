@@ -633,6 +633,7 @@
     },
     "personagens": [
       "reinhardt_comum",
+      "reinhardt_draugr",
       "reinhardt_gridironhardt",
       "reinhardt_minotauro",
       "fallen_knight",
@@ -656,7 +657,8 @@
       "roadhog_comum",
       "roadhog_ciclope",
       "roadhog_dourado",
-      "roadhog_legado"
+      "roadhog_legado",
+      "cavaleiro_necrotico"
     ],
     "recompensa": {
       "pontos": 100
@@ -799,7 +801,8 @@
       "pontos": 100
     },
     "other_personagens":[
-      "torbjorn_classic"
+      "torbjorn_classic",
+      "torbjorn_natalino"
     ]
   },
   {
@@ -819,7 +822,8 @@
     "recompensa": {
       "pontos": 100
     }, "other_personagens":[
-      "tracer_decanio"
+      "tracer_decanio",
+      "tracer_natalina"
     ]
   },
   {
@@ -830,7 +834,8 @@
     },
     "personagens": [
       "vendetta_comum",
-      "vendetta_dourado"
+      "vendetta_dourado",
+      "vendetta_anima_fang"
     ],
     "recompensa": {
       "pontos": 100
@@ -960,7 +965,8 @@
       "pontos": 100
     },
     "other_personagens":[
-      "zenyatta_fool"
+      "zenyatta_fool",
+      "zenyatta_natalino"
     ]
   },
   {
@@ -1051,6 +1057,9 @@
       "kiriko_comum",
       "mizuki_comum",
       "shion_comum"
+    ],
+    "other_personagens": [
+      "vendetta_anima_fang"
     ],
     "recompensa": {
       "pontos": 200
@@ -1445,8 +1454,8 @@
       "en": {"nome":"Sun Guardians"}
     },
     "personagens": [
-      "sol_obscuro",
       "illari_comum",
+      "sol_obscuro",
       "ana_ra",
       "pistoleiro_divino",
       "amateratsu"
@@ -1604,7 +1613,7 @@
       "voltagem_maxima"
     ],
     "recompensa": {
-      "pontos": 400
+      "pontos": 500
     }
   },
   {
@@ -1623,7 +1632,7 @@
       "libertacao"
     ],
     "recompensa": {
-      "pontos": 400
+      "pontos": 500
     }
   },
   {
@@ -1634,15 +1643,17 @@
     },
     "personagens": [
       "reaper_abobora",
+      "reinhardt_draugr",
       "zenyatta_cultista",
       "pharah_hades",
       "invocadora_ancestral",
       "fera_grandeosa",
       "anubis",
+      "cavaleiro_necrotico",
       "sumiichimonji"
     ],
     "recompensa": {
-      "pontos": 400
+      "pontos": 600
     }
   },
   {
@@ -1660,7 +1671,7 @@
       "thor"
     ],
     "recompensa": {
-      "pontos": 500
+      "pontos": 600
     }
   },
   
@@ -1684,7 +1695,7 @@
       "vengeance"
     ],
     "recompensa": {
-      "pontos": 600
+      "pontos": 500
     }
   },
   {
@@ -1915,6 +1926,7 @@
       "zeus",
       "anubis",
       "thor",
+      "cavaleiro_necrotico",
       "imperador_galatico",
       "sentinela_ultra-violeta",
       "voltagem_maxima",
@@ -1925,7 +1937,7 @@
       "pixiu"
     ],
     "recompensa": {
-      "pontos": 5000
+      "pontos": 5500
     },
     "link": "miticos"
   },
@@ -2005,6 +2017,21 @@
     ],
     "recompensa": {
       "pontos": 1500
+    }
+  },
+  {
+    "id": "natal_2026",
+    "lang":{
+      "br": {"nome":"Feliz Natal"},
+      "en": {"nome":"Merry Christmas"}
+    },
+    "personagens": [
+      "torbjorn_natalino",
+      "tracer_natalina",
+      "zenyatta_natalino"
+    ],
+    "recompensa": {
+      "pontos": 1000
     }
   }
 ]

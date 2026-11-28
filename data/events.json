@@ -1,23 +1,5 @@
 [
-  {
-    "id": "natal",
-    "inicio": "12-19",
-    "fim": "12-31",
-    "lang": {
-      "br": {
-        "nome": "Natal!",
-        "description": "",
-        "pack_description": ""
-      },
-      "en": {
-        "nome": "Natal!",
-        "description": "",
-        "pack_description": ""
-      }
-    },
-    "ativo": false
-  },
-  
+   
   {
     "id": "aniversary",
     "inicio": "05-16",
@@ -104,6 +86,26 @@
         "nome": "Halloween!",
         "description": "Get ready to get spooked with this pack packed with Dangerous and Wicked cards! Let's play, trick or treat?",
         "pack_description": "Pack containing 2 cards from the Dangerous and Wicked subclasses. Has a 5% chance of yielding 2 Mythic cards instead."
+      }
+    },
+    "ativo": false
+  },
+  {
+    "id": "natal",
+    "inicio": "12-19",
+    "fim": "12-31",
+    "lang": {
+      "br": {
+        "nome": "Natal!",
+        "description": "Aproveite o fim de ano, nesse clima aconchegante da temporada de natal, no Ovewrwatch TCG!",
+        "pack_description": "Pacote com uma carta exclusiva de evento."
+
+      },
+      "en": {
+        "nome": "Natal!",
+        "description": "Enjoy the end of the year, in the cozy festive spirit of the holiday season, in Overwatch TCG!",
+        "pack_description": "Pack containing an exclusive event card."
+
       }
     },
     "ativo": false

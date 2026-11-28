@@ -6,13 +6,13 @@
         "Defensor": "Defensor: Escudo x1, Ataque x1",
         "Atacante": "Atacante: Golpe Veloz x1, Ataque x1",
 
-        "Incursor": "Incursor: Golpe Veloz x3",
+        "Incursor": "Incursor: Golpe Veloz x2, Escudo x1",
         "Combatente": "Combatente: Ataque x3",
         "Robusto": "Robusto: Ataque x1, Armadura x2",
 
         "Especialista": "Especialista: Anti-cura x3",
         "Artilharia": "Artilharia: Ataque x1, Habilidade x2",
-        "Flanco": "Flanco: Golpe veloz x2, Ataque x1",
+        "Flanco": "Flanco: Golpe veloz x3",
         "Reconhecimento": "Reconhecimento: Ataque x2, Debilitar (Corta pela metade o próximo ataque oponente)",
 
         "Tático": "Tático: Anti-cura x2, Cura x1",
@@ -20,6 +20,7 @@
         "Sobrevivente": "Sobrevivente: Cura x2, Armadura x1",
         
         "Assombrado": "Assombrado: Transforma Ataque em Ataque veloz, Ataque veloz x3",
+        "Atualizado": "Atualizado: Transforma Escudo e Ataque em Habilidade e Armadura respectivamente. Habilidade x1 e Armadura x1.",
         "Bardo": "Bardo: Cura x1, Revitalizar (Dobra a sua cura no próximo turno), Debilitar (Corta pela metade o próximo ataque oponente)",
         "Campeão": "Campeão: Ataque x1, Armadura x2",
         "Caçador": "Caçador: Anti-cura x3",
@@ -38,6 +39,7 @@
         "Perigo": "Perigo: Golpe Veloz x2, Debilitar (Corta pela metade o próximo ataque oponente)",
         "Perverso": "Perverso: Ataque x2, Anti-cura x2, Descuido x2 (Causa este dano a si mesmo)",
         "Vazio": "Vazio: Habilidade x2, Anti-cura x1",
+        "Xmas": "Natalino: Fornece Cura x3, Armadura x3 ou Ataque futuro x4 de presente.",
 
         "ataque futuro": "Receberá este dano neste turno.",
         "revitalizar": "Dobra a sua cura neste turno.",
@@ -51,7 +53,8 @@
         "alter.png": "Arte alternativa: Fortalece a cura existente, ou Escudo x1",
         "jade.png": "Arma de Esmeralda: Revitalizar (Dobra a sua cura no próximo turno)",
         "hard_light.png": "Luz sólida: Escudo x1",
-        "losmuertos.png": "Los muertos: Habilidade x1"
+        "losmuertos.png": "Los muertos: Habilidade x1",
+        "anima.png": "Presa de Anima: Ataque x2."
     },
     "en":{
         "Tanque": "Tank: Shield x3, Attack x1",
@@ -60,13 +63,13 @@
         "Defensor": "Defender: Shield x1, Attack x1",
         "Atacante": "Attacker: Quick Strike x1, Attack x1",
 
-        "Incursor": "Initiator: Quick Strike x3",
+        "Incursor": "Initiator: Quick Strike x2, Shield x1",
         "Combatente": "Bruiser: Attack x3",
         "Robusto": "Stalwart: Attack x1, Armor x2",
 
         "Especialista": "Specialist: Anti-Heal x3",
         "Artilharia": "Sharpshooter: Attack x1, Ability x2",
-        "Flanco": "Flanker: Quick Strike x2, Attack x1",
+        "Flanco": "Flanker: Quick Strike x3",
         "Reconhecimento": "Recon: Attack x2, Weaken (Halves the opponent's next attack)",
 
         "Tático": "Tactician: Anti-Heal x2, Heal x1",
@@ -74,6 +77,7 @@
         "Sobrevivente": "Survivor: Heal x2, Armor x1",
 
         "Assombrado": "Spooked:Transforms Attack into Quick Strike, Quick Strike x3",
+        "Atualizado": "Updated: Converts Shield and Attack into Ability and Armor, respectively. Ability x1 and Armor x1.",
         "Bardo": "Bard: heal x1, Revitalize (Doubles your healing on the next turn), Weaken (Halves the opponent's next attack)",
         "Campeão": "Champion: Attack x1, Armor x2",
         "Caçador": "Hunter: Anti-heal x3",
@@ -92,6 +96,7 @@
         "Perigo": "Danger: Quick Strike x2, Weaken (Halves the opponent's next attack)",
         "Perverso": "Wicked: Attack x2, Anti-heal x2, Recklessness x2 (Inflicts this damage upon himself)",
         "Vazio": "Void: Ability x2, Anti-heal x1",
+        "Xmas": "XMas: Provides a gift of either Healing x3, Armor x3, or a future Attack x4.",
 
         "ataque futuro": "Will take this damage this turn.",
         "revitalizar": "Doubles your healing on this turn.",
@@ -105,7 +110,7 @@
         "alter.png": "Alternative Art: Strengthens existing Heal, or Shield x1",
         "jade.png": "Jade Weapon: Revitalize (Doubles your healing on the next turn)",
         "hard_light.png": "Hard Light: Shield x1",
-        "losmuertos.png": "Los muertos: Ability x1"
+        "losmuertos.png": "Los muertos: Ability x1",
+        "anima.png": "Anima Fang: Attack x2."
     }
-
 }

@@ -270,7 +270,7 @@ def buy_store_item():
 
     elif type == "extra":
         if id_item == "daily_bonus":
-            user["pontos"] += 75
+            user["pontos"] += 60
             user["has_already_get_daily_bonus"] = True
             msg = "Bônus resgatado!"
         elif id_item == "escudo":

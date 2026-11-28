@@ -899,6 +899,29 @@
     "img": "DMon_ow.png"
   },
   {
+    "id": "dmon_chibi",
+    "base": "dmon",
+    "classe": "Tanque",
+    "subclasse": "Robusto",
+    "lang": {
+      "br": {
+        "nome": "Yuna Lee",
+        "entrada": "Joguem juntos, vençam juntos.",
+        "ult_nome": "Chamar mecha",
+        "ult": "Chamando o Beast!"
+      },
+      "en": {
+        "nome": "Yuna Lee",
+        "entrada": "Play toguether, win together!",
+        "ult_nome": "Call Mech",
+        "ult": "Calling Beast!"
+      }
+    },
+    "raridade": "comum",
+    "img": "DMon_Chibi_ow.png",
+    "icon_ref": "alter.png"
+  },
+  {
     "id": "dmon_dourado",
     "base": "dmon",
     "classe": "Tanque",
@@ -1415,6 +1438,28 @@
     },
     "raridade": "epico",
     "img": "Echo_ow_mirror.png"
+  },
+  {
+    "id": "echo_automata",
+    "base": "echo",
+    "classe": "Dano",
+    "subclasse": "Atualizado",
+    "lang": {
+      "br": {
+        "nome": "Automata",
+        "entrada": "Estou sempre pronta para observar.",
+        "ult_nome": "Duplicação",
+        "ult": "Circuitos adaptativos ativados: (Héroi)!"
+      },
+      "en": {
+        "nome": "Automaton",
+        "entrada": "I am always ready to observe.",
+        "ult_nome": "Duplication",
+        "ult": "Adaptive circuits engaged: (Héroi)!"
+      }
+    },
+    "raridade": "epico",
+    "img": "Echo_ow_autonomata.png"
   },
   {
     "id": "echo_dourado",
@@ -4239,6 +4284,28 @@
     "img": "Reinhardt_ow.png"
   },
   {
+    "id": "reinhardt_draugr",
+    "base": "reinhardt",
+    "classe": "Tanque",
+    "subclasse": "Perverso",
+    "lang": {
+      "br": {
+        "nome": "Draugr",
+        "entrada": "Juntos, acabaremos com eles.",
+        "ult_nome": "Abalo terrestre",
+        "ult": "Sinta o peso do martelo!"
+      },
+      "en": {
+        "nome": "Draugr",
+        "entrada": "Together, we'll strike them down!",
+        "ult_nome": "Earthshatter",
+        "ult": "Hammer down!"
+      }
+    },
+    "raridade": "incomum",
+    "img": "Reinhardt_ow_draugr.png"
+  },
+  {
     "id": "reinhardt_gridironhardt",
     "base": "reinhardt",
     "classe": "Tanque",
@@ -4257,7 +4324,7 @@
         "ult": "Touchdown!"
       }
     },
-    "raridade": "incomum",
+    "raridade": "epico",
     "img": "Reinhardt_ow_Gridironhardt.png"
   },
   {
@@ -4279,7 +4346,7 @@
         "ult": "Horns down!"
       }
     },
-    "raridade": "epico",
+    "raridade": "lendario",
     "img": "Reinhardt_ow_minotauro.png"
   },
   {
@@ -4509,6 +4576,28 @@
     "raridade": "legado",
     "img": "Roadhog_ow_jade.png",
     "icon_ref": "jade.png"
+  },
+  {
+    "id": "cavaleiro_necrotico",
+    "base": "roadhog",
+    "classe": "Tanque",
+    "subclasse": "Combatente",
+    "lang": {
+      "br": {
+        "nome": "Cavaleiro Necrótico",
+        "entrada": "A eternidade não acabou!",
+        "ult_nome": "Cair matando",
+        "ult": "(Risos maníacos)!"
+      },
+      "en": {
+        "nome": "Necrotic Knight",
+        "entrada": "Eternity ain't over!",
+        "ult_nome": "Whole Hog",
+        "ult": "(laughter)!"
+      }
+    },
+    "raridade": "mitico",
+    "img": "Roadhog_ow.png"
   },
   {
     "id": "shion_comum",
@@ -5060,7 +5149,7 @@
         "nome": "Sombra",
         "entrada": "No meu mundo, não existem segredos.",
         "ult_nome": "P.E.M.",
-        "ult": "¡Apagando las luces!"
+        "ult": "¡Apagando as luzes!"
       },
       "en": {
         "nome": "Sombra",
@@ -5082,7 +5171,7 @@
         "nome": "Caçadora de Demônios",
         "entrada": "No meu mundo, não existem segredos.",
         "ult_nome": "P.E.M.",
-        "ult": "¡La oscuridad te espera!"
+        "ult": "¡As trevas os aguardan!"
       },
       "en": {
         "nome": "Demon Hunter",
@@ -5104,7 +5193,7 @@
         "nome": "Sombra Dourada",
         "entrada": "No meu mundo, não existem segredos.",
         "ult_nome": "P.E.M.",
-        "ult": "¡Apagando las luces!"
+        "ult": "¡Apagando as luzes!"
       },
       "en": {
         "nome": "Sombra: Golden",
@@ -5372,6 +5461,29 @@
     "evento": "aniversary"
   },
   {
+    "id": "torbjorn_natalino",
+    "base": "torbjorn",
+    "classe": "Dano",
+    "subclasse": "Xmas",
+    "lang": {
+      "br": {
+        "nome": "Santaclad",
+        "entrada": "Ferramenta na mão; Cabeça a todo vapor.",
+        "ult_nome": "Núcleo fundido",
+        "ult": "Feliz Núcleo fundido!"
+      },
+      "en": {
+        "nome": "Santaclad",
+        "entrada": "Took wun huk. Brees'tin gree!",
+        "ult_nome": "Molten Core",
+        "ult": "Merry molten core!"
+      }
+    },
+    "raridade": "epico",
+    "img": "Torbjorn_ow_santaclad.png",
+    "evento": "natal"
+  },
+  {
     "id": "tracer_comum",
     "base": "tracer",
     "classe": "Dano",
@@ -5530,6 +5642,29 @@
     "img": "Tracer_ow_myth.png"
   },
   {
+    "id": "tracer_natalina",
+    "base": "tracer",
+    "classe": "Dano",
+    "subclasse": "Xmas",
+    "lang": {
+      "br": {
+        "nome": "Guizos",
+        "entrada": "Não se preocupem, queridos! Hora de salvar o mundo!",
+        "ult_nome": "Bomba eletromagnética",
+        "ult": "Presentinho pra você!"
+      },
+      "en": {
+        "nome": "Jingle",
+        "entrada": "Cheers, love, the holidays are here!",
+        "ult_nome": "Pulse Bomb",
+        "ult": "Got you something!"
+      }
+    },
+    "raridade": "epico",
+    "img": "Tracer_ow_jingle.png",
+    "evento": "natal"
+  },
+  {
     "id": "vendetta_comum",
     "base": "vendetta",
     "classe": "Dano",
@@ -5574,6 +5709,30 @@
     "img": "Vendetta_ow_gold.png",
     "golden_weapon": true,
     "icon_ref": "golden.png"
+  },
+  {
+    "id": "vendetta_anima_fang",
+    "base": "vendetta",
+    "classe": "Dano",
+    "subclasse": "Flanco",
+    "lang": {
+      "br": {
+        "nome": "Vendetta Presa de Anima",
+        "entrada": "O império sou eu.",
+        "ult_nome": "Lâmina retalhadora",
+        "ult": "Arriva la punizione!"
+      },
+      "en": {
+        "nome": "Vendetta: Anima Fang",
+        "entrada": "I am the empire.",
+        "ult_nome": "Sundering Blade",
+        "ult": "Arriva la punizione!"
+      }
+    },
+    "raridade": "lendario",
+    "img": "Vendetta_ow_anima_fang.png",
+    "icon_ref": "anima.png",
+    "evento": "extra"
   },
   {
     "id": "venture_comum",
@@ -5644,28 +5803,6 @@
     "img": "Widowmaker_ow.png"
   },
   {
-    "id": "widowmaker_cacadora",
-    "base": "widowmaker",
-    "classe": "Dano",
-    "subclasse": "Caçador",
-    "lang": {
-      "br": {
-        "nome": "Caçadora",
-        "entrada": "Minha mira é devastadora.",
-        "ult_nome": "Visão infravermelha",
-        "ult": "Ninguém se esconde da caçadora!"
-      },
-      "en": {
-        "nome": "Huntress",
-        "entrada": "I aim to devastate.",
-        "ult_nome": "Infra-Sight",
-        "ult": "No one can hide from the huntress."
-      }
-    },
-    "raridade": "incomum",
-    "img": "Widowmaker_ow_cacadora.png"
-  },
-  {
     "id": "widowmaker_coracao",
     "base": "widowmaker",
     "classe": "Dano",
@@ -5686,6 +5823,28 @@
     },
     "raridade": "incomum",
     "img": "Widowmaker_ow_heart_of_grace.png"
+  },
+  {
+    "id": "widowmaker_cacadora",
+    "base": "widowmaker",
+    "classe": "Dano",
+    "subclasse": "Caçador",
+    "lang": {
+      "br": {
+        "nome": "Caçadora",
+        "entrada": "Minha mira é devastadora.",
+        "ult_nome": "Visão infravermelha",
+        "ult": "Ninguém se esconde da caçadora!"
+      },
+      "en": {
+        "nome": "Huntress",
+        "entrada": "I aim to devastate.",
+        "ult_nome": "Infra-Sight",
+        "ult": "No one can hide from the huntress."
+      }
+    },
+    "raridade": "epico",
+    "img": "Widowmaker_ow_cacadora.png"
   },
   {
     "id": "capita_lacroix",
@@ -6409,5 +6568,28 @@
     "raridade": "incomum",
     "img": "Zenyatta_ow_fool.png",
     "evento": "april_fools"
+  },
+  {
+    "id": "zenyatta_natalino",
+    "base": "zenyatta",
+    "classe": "Suporte",
+    "subclasse": "Xmas",
+    "lang": {
+      "br": {
+        "nome": "Quebra-nozes",
+        "entrada": "Em meio a discórdia, encontraremos a tranquilidade.",
+        "ult_nome": "Transcendência",
+        "ult": "Sintam a festividade!"
+      },
+      "en": {
+        "nome": "Nutcracker",
+        "entrada": "Amid discord, we will find tranquility.",
+        "ult_nome": "Transcendence",
+        "ult": "Experience festivity!"
+      }
+    },
+    "raridade": "epico",
+    "img": "Zenyatta_ow_nutcracker.png",
+    "evento": "natal"
   }
 ]

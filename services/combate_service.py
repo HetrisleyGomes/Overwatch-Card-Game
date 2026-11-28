@@ -100,14 +100,14 @@ def check_class_and_subclass(carta):
         "golpe veloz": 0,
         "escudo": 0,
         "ataque": 0,
-        "habilidade": 0,
         "anti-cura": 0,
         "cura": 0,
+        "habilidade": 0,
+        "armadura": 0,
         "ataque futuro": 0,
         "revitalizar": 0,
         "descuido": 0,
-        "debilitar": 0,
-        "armadura": 0
+        "debilitar": 0
     }
 
     match classe:
@@ -149,10 +149,13 @@ def check_class_and_subclass(carta):
                 template["escudo"] += 1
             case 'losmuertos.png':
                 template["habilidade"] += 1
+            case 'anima.png':
+                template["ataque"] += 2
 
     match subclasse:
         case 'Incursor':
-            template["golpe veloz"] += 3
+            template["golpe veloz"] += 2
+            template["escudo"]
         case 'Combatente':
             template["ataque"] += 3
         case 'Robusto':
@@ -165,8 +168,7 @@ def check_class_and_subclass(carta):
             template["ataque"] += 1
             template["habilidade"] += 2
         case 'Flanco':
-            template["golpe veloz"] += 2
-            template["ataque"] += 1
+            template["golpe veloz"] += 3
         case 'Reconhecimento':
             template["ataque"] += 2
             template["debilitar"] += 1
@@ -183,6 +185,11 @@ def check_class_and_subclass(carta):
         case 'Assombrado':
             dano = template["ataque"]
             template["golpe veloz"] += dano + 3
+        case 'Atualizado':
+            escudo = template["escudo"]
+            dano = template["ataque"]
+            template["habilidade"] += dano + 1
+            template["armadura"] += escudo + 1
         case 'Bardo':
             template["cura"] += 1
             template["revitalizar"] += 1
@@ -248,5 +255,13 @@ def check_class_and_subclass(carta):
         case 'Vazio':
             template["habilidade"]+= 2
             template["anti-cura"]+= 1
+        case 'Xmas':
+            a = random.randrange(1,10)
+            if a < 5:
+                template["cura"] += 3
+            elif a < 8:
+                template["armadura"] += 3
+            else:
+                template["ataque futuro"] += 4
         
     return template

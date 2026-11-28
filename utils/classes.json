@@ -28,6 +28,7 @@
         "Sobrevivente": "Sobrevivente",
 
         "Assombrado": "Assombrado",
+        "Atualizado": "Atualizado",
         "Bardo": "Bardo",
         "Caçador": "Caçador",
         "Campeão": "Campeão",
@@ -46,11 +47,13 @@
         "Perigo": "Perigo",
         "Perverso": "Perverso",
         "Vazio": "Vazio",
+        "Xmas": "Natalina",
 
         "april_fools": "Primeiro de Abril",
         "aniversary": "Aniversário",
         "overwatch_2": "Overwatch 2",
-        "especial10anos": "Especial 10 anos"
+        "especial10anos": "Especial 10 anos",
+        "natal": "Natal" 
     },
     "en":{
         "comum": "Common",
@@ -80,6 +83,7 @@
         "Sobrevivente": "Survivor",
 
         "Assombrado": "Spooked",
+        "Atualizado": "Updated",
         "Bardo": "Bard",
         "Caçador": "Hunter",
         "Campeão": "Champion",
@@ -98,10 +102,12 @@
         "Perigo": "Danger",
         "Perverso": "Wicked",
         "Vazio": "Void",
+        "Xmas": "Xmas",
 
         "april_fools": "April Fools",
         "aniversary": "Anniversary",
         "overwatch_2": "Overwatch 2",
-        "especial10anos": "10 Years special"
+        "especial10anos": "10 Years special",
+        "natal": "Christmas"
     }
 }

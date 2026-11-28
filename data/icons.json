@@ -302,6 +302,25 @@
         }
     },
     {
+        "id": "la_lupa",
+        "lang": {
+            "br":{
+                "nome": "La Lupa",
+                "descricao": "Receba a marca da vingança, de Vendetta!"
+            }, "en":{
+                "nome": "La Lupa",
+                "descricao": "Receive the mark of vengeance, from Vendetta!"
+            }
+        },
+        "img": "La_lupa.png",
+        "price": 0,
+        "rarity": "secreto",
+        "unlock": {
+            "type": "none",
+            "value": "none"
+        }
+    },
+    {
         "id": "e-10-anos",
         "lang": {
             "br":{
@@ -642,6 +661,25 @@
         }
     },
     {
+        "id": "l6-4",
+        "lang": {
+            "br":{
+                "nome": "Hanamari",
+                "descricao": "Um pachimari amável." 
+            }, "en":{
+                "nome": "Hanamari",
+                "descricao": "A lovely Pachimari."
+            }
+        },
+        "img": "Hana_mari.png",
+        "price": 750,
+        "rarity": "epico",
+        "unlock": {
+            "type": "nivel",
+            "value": 6
+        }
+    },
+    {
         "id": "l7-1",
         "lang": {
             "br":{
@@ -671,6 +709,24 @@
             }
         },
         "img": "Mitzi.png",
+        "price": 500,
+        "rarity": "incomum",
+        "unlock": {
+            "type": "nivel",
+            "value": 7
+        }
+    },{
+        "id": "l7-3",
+        "lang": {
+            "br":{
+                "nome": "Espírito da Ilha",
+                "descricao": "Um espirito das ilhas Samoa, estava lá na criação do universo." 
+            }, "en":{
+                "nome": "Island Spirit",
+                "descricao": "A spirit from the Samoan Islands, was present at the creation of the universe."
+            }
+        },
+        "img": "island_spirit_icon.png",
         "price": 500,
         "rarity": "incomum",
         "unlock": {
@@ -818,6 +874,24 @@
             }
         },
         "img": "Fika.png",
+        "price": 750,
+        "rarity": "epico",
+        "unlock": {
+            "type": "nivel",
+            "value": 10
+        }
+    }, {
+        "id": "l10-3",
+        "lang": {
+            "br":{
+                "nome": "Estádio",
+                "descricao": "Entre aos desafios do Estádio!"
+            }, "en":{
+                "nome": "Stadium",
+                "descricao": "Enter the Stadium challenges!"
+            }
+        },
+        "img": "stadium_icon.png",
         "price": 750,
         "rarity": "epico",
         "unlock": {
