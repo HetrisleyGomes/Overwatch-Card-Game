@@ -4597,7 +4597,7 @@
       }
     },
     "raridade": "mitico",
-    "img": "Roadhog_ow.png"
+    "img": "Roadhog_ow_myth.png"
   },
   {
     "id": "shion_comum",
@@ -6158,7 +6158,7 @@
         "ult": "Area denied!"
       }
     },
-    "raridade": "",
+    "raridade": "incomum",
     "img": "Wrecking_ball_Ultrawatch.png"
   },
   {

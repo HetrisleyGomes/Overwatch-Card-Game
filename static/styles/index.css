@@ -385,6 +385,13 @@ input:checked + .slider .icon{
     width: 100px;
     cursor: pointer;
 }
+/* Natal ============================ */
+.header.natal{
+    background: var(--dano-type);
+}
+.subhead-event.natal {
+    background-color: var(--suporte-type);
+}
 /* RESPONSIVIDADE ========================== */
 @media (max-width: 1380px){
     .button {

@@ -74,6 +74,8 @@ def format_inventory(conn, user_id, lang):
         golden_weapon = c.get("golden_weapon", False)
         foil = c.get("foil", False)
         is_event = c.get("evento", False)
+        if is_event and is_event == "extra":
+            is_event = False
 
         cartas_view.append({
             "id": cid,
@@ -107,6 +109,8 @@ def get_all_cards_formated(lang):
         golden_weapon = c.get("golden_weapon", False)
         foil = c.get("foil", False)
         is_event = c.get("evento", False)
+        if is_event and is_event == "extra":
+            is_event = False
 
         cartas_view.append({
             "id": cid,
@@ -166,6 +170,8 @@ def list_user_sets(conn, user_id, lang):
             
             possui = cid in personagens_usuario
             is_event = c.get("evento", False)
+            if is_event and is_event == "extra":
+                is_event = False
             icon_ref = c.get("icon_ref", False)
 
             cartas_detalhadas.append({
@@ -224,6 +230,8 @@ def get_all_sets_formated(lang):
                 continue
             
             is_event = c.get("evento", False)
+            if is_event and is_event == "extra":
+                is_event = False
             icon_ref = c.get("icon_ref", False)
 
             cartas_sets.append({

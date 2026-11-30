@@ -16,7 +16,7 @@
                 <div class="card-area">
                     <img class="img-card" src="{{ url_for('static', filename='images/' + carta.carta_img) }}" alt="{{ carta.carta_nome}}">
                 </div>
-                <div class="carta_raridade {{ carta.raridade }}">{{ carta['raridade']}}</div>
+                <div class="carta_raridade {{ carta.raridade }}">{{ _(carta['raridade'])}}</div>
                 <div class="carta_nome">{{ carta['carta_nome']}}</div>
                 <div class="button-area">
                     {% set desativado = user.pontos < 1000 or carta.has_purshased %}

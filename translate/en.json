@@ -116,5 +116,8 @@
     "game_single_mode_description": "Face off against an AI with your deck in this PvE mode!",
     "game_pvp_mode_title": "Versus Mode",
     "game_pvp_mode_description": "Face off against other players and their decks in this PvP mode!",
-    "jogar": "Play"
+    "jogar": "Play",
+
+    "legado": "Legacy",
+    "mitico": "Mythic"
 }

@@ -116,5 +116,8 @@
     "game_single_mode_description": "Enfrente uma IA com seu baralho nesse modo PvE!",
     "game_pvp_mode_title": "Modo Versus",
     "game_pvp_mode_description": "Enfrente outros jogadores e seus baralhos nesse modo PvP!",
-    "jogar": "Jogar"
+    "jogar": "Jogar",
+
+    "legado": "Legado",
+    "mitico": "Mítico"
 }
