@@ -93,7 +93,7 @@ h1 {
 }
 
 .pack.natal {
-    background: #16831f;
+    background-color: var(--suporte-type);
 }
 
 .pack.aniversary, .pack.overwatch_2 {

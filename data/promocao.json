@@ -622,14 +622,14 @@
     "lang": {
       "br": {
         "nome": "Assumindo o reinado",
-        "description": "Todos os esforços do reinado reunidos nesta arma perfeita. Aproveite o Pacotaço com um visual de arma único para Vendetta e um ícone de jogador exclusivo."
+        "description": "Todos os esforços do reinado reunidos nesta arma perfeita. Aproveite o Pacotaço com um visual de arma único para Vendetta e um ícone de jogador exclusivo. +500 pontos."
       },
       "en": {
         "nome": "Taking Reign",
-        "description": "All the efforts of the reign brought together in this perfect weapon. Advantage of the Bundle featuring a unique weapon skin for Vendetta and an exclusive player icon."
+        "description": "All the efforts of the reign brought together in this perfect weapon. Advantage of the Bundle featuring a unique weapon skin for Vendetta and an exclusive player icon. +500 points"
       }
     },
-    "value": 4,
+    "value": 3,
     "buy_with_impeto": true,
     "inicio": "12-01",
     "fim": "12-20",
@@ -639,7 +639,7 @@
     "icon": [
       "la_lupa"
     ],
-    "was_points": 0
+    "was_points": 500
   }, {
     "id": "miticos_set_1",
     "lang": {
@@ -652,7 +652,7 @@
         "description": "Special end-of-year bundle featuring: Cyber Demon Genji, Zeus Junker Queen and Amateratsu Kiriko."
       }
     },
-    "value": 3,
+    "value": 2,
     "buy_with_impeto": true,
     "inicio": "12-09",
     "fim": "12-15",
@@ -674,7 +674,7 @@
         "description": "Special end-of-year bundle featuring: Galactic emperor Sigma, Adventure Tracer and A-7000 Wargod."
       }
     },
-    "value": 3,
+    "value": 2,
     "buy_with_impeto": true,
     "inicio": "12-16",
     "fim": "12-22",
@@ -696,7 +696,7 @@
         "description": "Special end-of-year bundle featuring: Onryō Hanzo, Grand Beast Orisa and Ancient Caller Moira."
       }
     },
-    "value": 3,
+    "value": 2,
     "buy_with_impeto": true,
     "inicio": "12-23",
     "fim": "12-29",
@@ -718,7 +718,7 @@
         "description": "Special bundle featuring: Santaclad Torbjörn, Jingle Tracer and Nutcracker Zenyatta."
       }
     },
-    "value": 600,
+    "value": 900,
     "buy_with_impeto": false,
     "inicio": "12-21",
     "fim": "12-31",
