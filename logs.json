@@ -102,6 +102,6 @@
     {
         "version": "0.1.10",
         "date": "01-12-2026",
-        "description": "FESTIVAL NATALINO 2026\n[FEAT] Agora tem uma representação melhor da ofensivad e jogador e de quantos escudos o jogador tem no momento.\n- <CARDS> Novas cartas para D.Mon, Echo, Reinhardt, e o visual mítico de Roadhog, Cavaleiro necrótico. Adicionado cartas especiais de: Torbjorn, tracer, Vendetta e Zenyatta;\n- <COSMETICS> Novos ícones: Espírito da ilha, La lupa e Troféu;\n- <EVENTS> Evento natalino, trazendo pacote com cartas tematizadas, e promoções semanais de Pacotões míticos;\n- <COMBATE> Agora Raridade e Ícone de cartas adicionam bônus. Adicionado novas classes: Atualizado e Natalino; Balanceamento e ajustes em combate;\n<HOTFIX> Concertado as imagens de strak."
+        "description": "FESTIVAL NATALINO 2026\n[FEAT] Agora tem uma representação melhor da ofensivad e jogador e de quantos escudos o jogador tem no momento.\n- <CARDS> Novas cartas para D.Mon, Echo, Reinhardt, e o visual mítico de Roadhog, Cavaleiro necrótico. Adicionado cartas especiais de: Torbjorn, tracer, Vendetta e Zenyatta;\n- <COSMETICS> Novos ícones: Espírito da ilha, La lupa e Troféu;\n- <EVENTS> Evento natalino, trazendo pacote com cartas tematizadas, e promoções semanais de Pacotões míticos;\n- <COMBATE> Agora Raridade e Ícone de cartas adicionam bônus. Adicionado novas classes: Atualizado e Natalino; Balanceamento e ajustes em combate;\n<HOTFIX> Concertado as imagens de strak; Faltava dois pontos no packs.json;"
     }
 ]

@@ -71,7 +71,7 @@
       { "mitico": 100 }
     ]
   },
-  "natal"{
+  "natal": {
     "cartas_por_pack": 1,
     "chance": [ { "epico": 100 } ]
   }
