@@ -19,11 +19,13 @@
                 <span>
                     {{ user.streak }}
                 </span>
-                <div class="shield_streak_box tooltipClass" data-tooltip="{{ _('streak shield') }} x{{ user.bloqueio_ofensiva }}">
+                {% if user.bloqueio_ofensiva > 0 %}
+                    <div class="shield_streak_box tooltipClass" data-tooltip="{{ _('streak shield') }} x{{ user.bloqueio_ofensiva }}">
                     {% for i in range(user.bloqueio_ofensiva) %}
                         <img src="{{ url_for('static', filename='extras/shield_points.png' ) }}" loading="lazy" alt="Blockers">
                     {% endfor %}
-                </div>
+                    </div>
+                {% endif %}
             </div>
         </div>
         
