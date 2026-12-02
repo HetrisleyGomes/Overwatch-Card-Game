@@ -141,7 +141,6 @@ def inventory():
 
     user = session['user_data']
     lang = session['lang']
-    ev = session.get("event", None)
     cards = format_inventory(connection, user['id'], lang)
 
     show_all = request.args.get("all", "0") == "1"
@@ -149,7 +148,7 @@ def inventory():
     classes_tips = get_classes_lang(lang)
     combate_tips = get_combat_tips(lang)
     
-    return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang, ev=ev)
+    return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang)
 
 # Coleções =========================================
 @main.route("/collection")
@@ -160,12 +159,11 @@ def collection():
 
     user = session['user_data']
     lang = session["lang"]
-    ev = session.get("event", None)
 
     sets_usuario  = list_user_sets(connection, user['id'], lang)
     global_tips = get_global_tips(lang, "collections")
 
-    return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang, ev=ev)
+    return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang)
 
 @main.route("/deck-builder")
 def deck_builder():
@@ -366,12 +364,11 @@ def settings():
 
     user = session["user_data"]
     lang = session["lang"]
-    ev = session.get("event", None)
-    
+
     inventory = user_get_inventory(connection, user["id"])
     global_tips = get_global_tips(lang, "settings")
 
-    return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips, ev=ev)
+    return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips)
 
 @main.route("/atualizar-nome", methods=["POST"])
 def update_name():
