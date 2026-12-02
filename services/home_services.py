@@ -1,3 +1,4 @@
+from flask import session
 from math import floor
 
 from services.user_service import verify_date
@@ -10,6 +11,8 @@ def load_home_data(user, lang, user_controller):
     # Eventos -------------------
     event = get_active_events(lang)
     has_event = bool(event)
+    if has_event:
+        session['event'] = event.id
 
     # Validação diária -------------------
     user, was_change = verify_date(user, has_event)

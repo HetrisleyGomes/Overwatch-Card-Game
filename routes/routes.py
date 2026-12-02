@@ -31,7 +31,6 @@ def inject_translations():
         "_": lambda key: get_lang(lang).get(key, key)
     }
 
-
 # Rota principal ========================================
 @main.route('/')
 def home():
@@ -142,6 +141,7 @@ def inventory():
 
     user = session['user_data']
     lang = session['lang']
+    ev = session.get("event", None)
     cards = format_inventory(connection, user['id'], lang)
 
     show_all = request.args.get("all", "0") == "1"
@@ -149,7 +149,7 @@ def inventory():
     classes_tips = get_classes_lang(lang)
     combate_tips = get_combat_tips(lang)
     
-    return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang)
+    return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang, ev=ev)
 
 # Coleções =========================================
 @main.route("/collection")
@@ -160,10 +160,12 @@ def collection():
 
     user = session['user_data']
     lang = session["lang"]
+    ev = session.get("event", None)
+
     sets_usuario  = list_user_sets(connection, user['id'], lang)
     global_tips = get_global_tips(lang, "collections")
 
-    return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang)
+    return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang, ev=ev)
 
 @main.route("/deck-builder")
 def deck_builder():
@@ -363,12 +365,13 @@ def settings():
         return "Erro ao conectar ao banco de dados.", 500
 
     user = session["user_data"]
+    lang = session["lang"]
+    ev = session.get("event", None)
     
     inventory = user_get_inventory(connection, user["id"])
-    lang = session["lang"]
     global_tips = get_global_tips(lang, "settings")
 
-    return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips)
+    return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips, ev=ev)
 
 @main.route("/atualizar-nome", methods=["POST"])
 def update_name():

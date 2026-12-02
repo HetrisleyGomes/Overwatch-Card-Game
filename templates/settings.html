@@ -7,14 +7,14 @@
         <!-- 👤 PERFIL -->
         <div class="profile-section">
             <h2>{{ _('profile') }}</h2>
-            <!-- 🖼️ Foto atual -->
+            <!-- Foto atual -->
             <div class="profile-img-container">
                 <img id="profile-preview"
                     src="{{ url_for('static', filename='player_icons/' + user.profile_img) }}"
                     alt="Foto de perfil" loading="lazy">
             </div>
 
-            <!-- 📂 Seleção de imagem -->
+            <!-- Seleção de imagem -->
             <div class="dropdown">
                 <button class="dropdown-btn premium-button" onclick="toggleDropdown()">
                     {{ _('choose image') }}
@@ -76,7 +76,7 @@
             </div>
         </div>
 
-        <!-- ✏️ NOME -->
+        <!-- NOME -->
         <div class="name-section">
             <h2>{{ _('name') }}</h2>
             <div class="name-display">
