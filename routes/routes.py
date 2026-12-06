@@ -1,6 +1,6 @@
-from flask import blueprints, render_template, request, session, redirect, url_for
+from flask import blueprints, render_template, request, session, redirect, url_for, g
 from services.user_service import sum_xp
-from services.progress_service import registry_cards, save_deck_progress, get_deck
+from services.progress_service import registry_cards
 from services.pack_sevice import open_pack, open_event_pack
 from services.collection_service import check_sets, format_inventory, get_all_cards_formated, list_user_sets, card_format, get_all_sets_formated
 from services.events_service import get_active_events, is_theres_active_events
@@ -23,7 +23,7 @@ from math import floor
 
 main = blueprints.Blueprint('main', __name__, static_folder='static', template_folder='templates')
 
-# Função de tradução
+# Função de tradução -===============================
 @app.context_processor
 def inject_translations():
     lang = session.get("lang", "br")
@@ -31,20 +31,33 @@ def inject_translations():
         "_": lambda key: get_lang(lang).get(key, key)
     }
 
+# Função de inserção de dados ===================
+@main.before_request
+def load_data():
+    user_id = session.get("user_id")
+    if user_id is None:
+        g.user = None
+        return
+
+    if "user_data" in session:
+        g.user = session['user_data']
+        return
+    
+    connection = get_db_connection()
+    repo = UserRepository(connection)
+    controller = UserController(repo)
+
+    g.user = controller.get_user(user_id)
+    if "user_data" not in session:
+        session['user_data'] = g.user
+
+
 # Rota principal ========================================
 @main.route('/')
 def home():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
     lang = session["lang"]
-    if "user_data" not in session:
-        session['user_data'] = ctll.get_user(session["user_id"])
-    user = session['user_data']
-    data = load_home_data(user, lang, ctll)
+    user = g.user
+    data = load_home_data(user, lang)
 
     return render_template('home.html', **data)
 
@@ -60,7 +73,7 @@ def open_pack_route():
         return "Erro ao conectar ao banco de dados.", 500
 
     lang = session['lang']
-    user = session['user_data']
+    user = g.user
 
     # obtem informações do form
     type = request.form.get("tipo")
@@ -112,248 +125,6 @@ def result_pack():
     
     return render_template("resultado.html", cartas = cards, user = user, tipo_pack=rarity, pontos=points, sets=sets, pontos_sets=sets_points, xp_obtido=xp_gained, xp_final=user['xp'], nivel=user['nivel'], level_uped=level_uped, classes_tips=classes_tips)
 
-@main.route("/teste-develop")
-def test_feature():
-    user = session['user_data']
-
-    cards = [{'id': 'winston_comum', 'base': 'winston', 'nome': 'Winston', 'entrada': 'A better world is possible today.', 'ult_nome': 'Primal Rage', 'ult': '(roar)!', 'img': 'Winston_ow.png', 'raridade': 'comum', 'classe': 'Tanque', 'subclasse': 'Incursor', 'icon_ref': False}, {'id': 'sojourn_comum', 'base': 'sojourn', 'nome': 'Sojourn', 'entrada': "We're in this together. All of us.", 'ult_nome': 'Overclock', 'ult': 'This ends now!', 'img': 'Sojourn_ow.png', 'raridade': 'comum', 'classe': 'Dano', 'subclasse': 'Artilharia', 'icon_ref': False}, {'id': 'hazard_comum', 'base': 'hazard', 'nome': 'Hazard', 'entrada': "If you're in it with me, you're in it for life.", 'ult_nome': 'Downpour', 'ult': 'Tear it down!', 'img': 'Hazard_ow.png', 'raridade': 'comum', 'classe': 'Tanque', 'subclasse': 'Incursor', 'icon_ref': False}, {'id': 'lucio_principe_espaco', 'base': 'lucio', 'nome': 'Space Prince', 'entrada': "I'm here to be heard!", 'ult_nome': 'Sound Barrier', 'ult': "Oh, let's break it down!", 'img': 'Lucio_ow_principe_espacial.png', 'raridade': 'epico', 'classe': 'Suporte', 'subclasse': 'Cósmico', 'icon_ref': False}]
-    rarity = "comum"
-    points = 20
-    xp_gained = 10
-    sets = ["teste"]
-    sets_points = 10
-
-    level_uped = True
-    
-
-    lang = session['lang']
-    classes_tips = get_classes_lang(lang)
-    
-    return render_template("resultado_2.html", cartas = cards, user = user, tipo_pack=rarity, pontos=points, sets=sets, pontos_sets=sets_points, xp_obtido=xp_gained, xp_final=user['xp'], nivel=user['nivel'], level_uped=level_uped, classes_tips=classes_tips)
-
-
-# Inventario =================================
-@main.route("/inventory")
-def inventory():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    user = session['user_data']
-    lang = session['lang']
-    cards = format_inventory(connection, user['id'], lang)
-
-    show_all = request.args.get("all", "0") == "1"
-    global_tips = get_global_tips(lang, "inventory")
-    classes_tips = get_classes_lang(lang)
-    combate_tips = get_combat_tips(lang)
-    
-    return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang)
-
-# Coleções =========================================
-@main.route("/collection")
-def collection():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    user = session['user_data']
-    lang = session["lang"]
-
-    sets_usuario  = list_user_sets(connection, user['id'], lang)
-    global_tips = get_global_tips(lang, "collections")
-
-    return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang)
-
-@main.route("/deck-builder")
-def deck_builder():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    
-    lang = session["lang"]
-    cards = format_inventory(connection, session["user_id"],lang)
-    deck = get_deck(connection)
-
-    return render_template('deck_builder.html', cartas=cards, deck=deck)
-
-@main.route("/save-deck", methods=["POST"])
-def save_deck():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    
-    deck_json = request.form.get("deck_data")
-    save_deck_progress(connection, deck_json)
-
-    return redirect(url_for("main.inventory"))
-
-# LOJINHAAAAAA =======================================
-@main.route("/store")
-def store():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    user = session['user_data']
-    lang = session["lang"]
-
-    event = get_active_events(lang)
-    imgs = icon_view(connection, user["id"], user["nivel"], event["id"] if event else None, lang)
-
-    themes_log = get_user_infos(connection, user["id"], 'theme')
-    themes = themes_view(lang, themes_log)
-
-    prom = get_promotion(lang)
-    prom_log = get_user_infos(connection, user["id"], 'promotion')
-
-    max_is_here = True if get_max_vault_infos() else False
-    global_tips = get_global_tips(lang, "store")
-
-    return render_template('loja.html', user = user, ev=event, proms=prom, prom_log=prom_log, imgs=imgs, themes=themes, themes_log=themes_log, max_is_here= max_is_here, global_tips=global_tips)
-
-@main.route("/comprar-pack", methods=["POST"])
-def buy_store_item():
-    data = request.get_json()
-    type = data.get("tipo")
-    id_item = data.get("id")
-    amount = data.get("amount")
-    buy_with_impetos = data.get("buy_with_impetos")
-
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    user = session['user_data']
-    lang = session["lang"]
-
-    if not user:
-        return {"success": False, "erro": "Usuário não encontrado"}
-
-    price = 0
-    msg = "Compra realizada!"
-    # 💰 regra de compra
-    if type == "pack":
-        if id_item == "comum":
-            price = 100
-            user["packs_comprados_comum"] += 1
-        elif id_item == "raro":
-            price = 500
-            user["packs_comprados_raro"] +=1
-        elif id_item == "radiante":
-            price = 1000
-            user["packs_comprados_radiante"] +=1
-        elif type == "especial":
-                price = 300
-                user["packs_evento"] += 1
-
-    elif type == "extra":
-        if id_item == "daily_bonus":
-            user["pontos"] += 60
-            user["has_already_get_daily_bonus"] = True
-            msg = "Bônus resgatado!"
-        elif id_item == "escudo":
-            user["bloqueio_ofensiva"] += amount
-            price = 100 * amount
-    
-    elif type == 'pontos':
-        if id_item == '1':
-            price = 1
-            user["pontos"] += 300
-        elif id_item == '3':
-            price = 3
-            user["pontos"] += 1000
-    
-    elif type == 'icone':
-        imgs = get_img_logos()
-        img = next(i for i in imgs if i["id"] == id_item)
-
-        price = img["price"]
-        get_new_img(connection, user["id"], id_item)
-        msg = "Icone " + img["lang"][lang]["nome"] + ' adquirido!'
-
-    elif type == 'promotion_pack':
-        price, pontos, cartas, icons = buy_pack_promotion(user['id'], id_item, connection)
-        user = registry_cards(connection, cartas, "none", user)
-        if icons:
-            for icon_id in icons:
-                get_new_img(connection, user["id"], icon_id)
-        if pontos > 0:
-            user["pontos"] += pontos
-        msg = "Pack promocional adquirido!"
-    
-    elif type == 'theme':
-        price = buy_theme(user['id'], id_item, connection)
-
-    if buy_with_impetos:
-        user["impetos"] -= price
-    else:
-        user["pontos"] -= price
-
-    update_user(connection, user)
-
-    return {
-        "success": True,
-        "pontos": user["pontos"],
-        "msg": msg
-    }
-
-@main.route("/maximilien-vault")
-def maximilien():
-    connection = get_db_connection()
-    if connection is None:
-       return "Erro ao conectar ao banco de dados.", 500
-
-    user = session['user_data']
-    lang = session['lang']
-
-    cards = []
-    current_vault = get_max_vault_infos()
-    cards_raw = get_vault(connection, user['id'], current_vault)
-
-    if cards_raw is None:
-        return "Erro ao carregar o cofre do Maximilien.", 500
-
-    if len(cards_raw) == 0:
-        cards_raw = generate_vault(connection, user['id'], current_vault)
-
-    for card in cards_raw:
-        data = card_format(card[0], lang)
-        data['has_purshased'] = card[1]
-        cards.append(data)
-
-    vault_data = get_vault_data_format(current_vault)
-    global_tips = get_global_tips(lang, 'vault')
-    return render_template('vault.html', user = user, cartas=cards, vault_data=vault_data, lang=lang, global_tips=global_tips)
-
-
-@main.route("/comprar-carta-vault", methods=["POST"])
-def buy_vault_card():
-    data = request.get_json()
-    card_id = data.get("id")
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    user = session["user_data"]
-    lang = session['lang']
-
-    if not user:
-        return {"success": False, "erro": "Usuário não encontrado"}
-
-    price = 1000
-    msg = "Agradeço a sua compra!"
-
-    user = registry_cards(connection, [card_format(card_id, lang)], "none", user)
-    buy_vault_item(connection, user['id'], card_id)
-    user["pontos"] -= price
-    update_user(connection, user)
-
-    return {
-        "success": True,
-        "pontos": user["pontos"],
-        "msg": msg
-    }
 
 # Configurações =========================================
 @main.route("/settings")
@@ -557,25 +328,6 @@ def register():
 @main.route("/ping")
 def ping():
     return "ok", 200
-
-@main.route("/manual")
-@main.route("/manual/<lang>")
-def manual(lang = "br"):
-    doc = get_full_global_tips(lang)
-    return render_template('extras/manual.html', doc=doc)
-
-@main.route("/gallery")
-@main.route("/gallery/<lang>")
-def gallery(lang = "br"):
-    cartas = get_all_cards_formated(lang)
-    classes_tips = get_classes_lang(lang)
-    return render_template('extras/gallery.html', cartas=cartas, classes_tips=classes_tips, lang=lang)
-
-@main.route("/sets_gallery")
-@main.route("/sets_gallery/<lang>")
-def sets_gallery(lang = "br"):
-    sets = get_all_sets_formated(lang)
-    return render_template('extras/sets_gallery.html', sets=sets, lang=lang)
 
 def update_session_user(ctll):
     user = ctll.get_user(session["user_id"])
