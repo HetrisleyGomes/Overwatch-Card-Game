@@ -6,7 +6,7 @@ from services.store_services import get_promotion, get_max_vault_infos, get_vaul
 
 from utils.json_utils import get_global_tips
 
-def load_home_data(user, lang, user_controller):
+def load_home_data(user, lang):
     # Eventos -------------------
     event = get_active_events(lang)
     has_event = bool(event)
@@ -14,7 +14,8 @@ def load_home_data(user, lang, user_controller):
     # Validação diária -------------------
     user, was_change = verify_date(user, has_event)
     if was_change:
-        user_controller.daily_update(user)
+        #user_controller.daily_update(user)
+        pass
 
     # Informações de página
     vault = get_max_vault_infos()

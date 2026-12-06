@@ -1,6 +1,6 @@
 from flask import blueprints, render_template, request, session, redirect, url_for
 from flask_socketio import join_room, emit
-from services.progress_service import  get_deck
+from services.deck_services import  get_deck
 from services.collection_service import card_format, bot_select_card
 from services.combate_service import salas, get_user_info, initialize_battle, check_class_and_subclass
 
