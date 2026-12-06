@@ -1,11 +1,11 @@
-from flask import blueprints, render_template, request, session, redirect, url_for, g
+from flask import Blueprint, render_template, request, session, redirect, url_for, g
 from services.user_service import sum_xp
 from services.progress_service import registry_cards
 from services.pack_sevice import open_pack, open_event_pack
-from services.collection_service import check_sets, format_inventory, get_all_cards_formated, list_user_sets, card_format, get_all_sets_formated
-from services.events_service import get_active_events, is_theres_active_events
-from services.store_services import get_promotion, buy_pack_promotion, get_user_infos, get_max_vault_infos, get_vault, generate_vault, buy_vault_item, get_vault_data_format, buy_theme
-from services.inventory_service import get_img_logos, user_get_inventory, icon_view, get_new_img, themes_view
+from services.collection_service import check_sets
+from services.events_service import is_theres_active_events
+from services.store_services import buy_theme
+from services.inventory_service import user_get_inventory, get_new_img
 from services.translates import get_lang
 from services.home_services import load_home_data
 
@@ -19,9 +19,8 @@ from server import app
 
 from datetime import datetime
 from werkzeug.security import check_password_hash, generate_password_hash
-from math import floor
 
-main = blueprints.Blueprint('main', __name__, static_folder='static', template_folder='templates')
+main = Blueprint('main', __name__, static_folder='static', template_folder='templates')
 
 # Função de tradução -===============================
 @app.context_processor
@@ -30,26 +29,6 @@ def inject_translations():
     return {
         "_": lambda key: get_lang(lang).get(key, key)
     }
-
-# Função de inserção de dados ===================
-@main.before_request
-def load_data():
-    user_id = session.get("user_id")
-    if user_id is None:
-        g.user = None
-        return
-
-    if "user_data" in session:
-        g.user = session['user_data']
-        return
-    
-    connection = get_db_connection()
-    repo = UserRepository(connection)
-    controller = UserController(repo)
-
-    g.user = controller.get_user(user_id)
-    if "user_data" not in session:
-        session['user_data'] = g.user
 
 
 # Rota principal ========================================
@@ -64,9 +43,6 @@ def home():
 # Abrir pacote ========================================
 @main.route("/abrir-pack", methods=["POST"])
 def open_pack_route():
-    if request.method != "POST":
-        return redirect(url_for("main.home"))
-    
     # backend
     connection = get_db_connection()
     if connection is None:
@@ -76,26 +52,26 @@ def open_pack_route():
     user = g.user
 
     # obtem informações do form
-    type = request.form.get("tipo")
+    pack_type = request.form.get("tipo")
     event_id = request.form.get("evento_id")
 
     # Lógica das cartas
-    if type == "evento":
+    if pack_type == "evento":
         cartas = open_event_pack(event_id, lang)
     else:
-        cartas = open_pack(type, lang)
+        cartas = open_pack(pack_type, lang)
 
-    user = registry_cards(connection, cartas, type, user)
+    user = registry_cards(connection, cartas, pack_type, user)
     sets, points = check_sets(connection, user['id'], lang)
     user['pontos'] += points
     update_user(connection, user)
 
     session["ultimo_pack"] = cartas
     session["sets"] = [sets, points]
-    if type == "evento":
+    if pack_type == "evento":
         session["ultimo_pack_rarity"] = event_id
     else:
-        session["ultimo_pack_rarity"] = type
+        session["ultimo_pack_rarity"] = pack_type
 
     return redirect(url_for("main.result_pack"))
 
@@ -109,7 +85,7 @@ def result_pack():
     if connection is None:
         return "Erro ao conectar ao banco de dados.", 500
 
-    user = session['user_data']
+    user = g.user
 
     cards = session.pop("ultimo_pack")
     rarity = session.pop("ultimo_pack_rarity")
@@ -133,7 +109,7 @@ def settings():
     if connection is None:
         return "Erro ao conectar ao banco de dados.", 500
 
-    user = session["user_data"]
+    user = g.user
     lang = session["lang"]
 
     inventory = user_get_inventory(connection, user["id"])
@@ -152,7 +128,7 @@ def update_name():
 
     new_name = request.form.get("novo_nome")
     ctll.set_nome(session["user_id"], new_name)
-    update_session_user(ctll)
+    #update_session_user(ctll)
 
     return redirect(url_for("main.settings"))
 
@@ -168,7 +144,7 @@ def update_lang():
     new_lang = request.form.get("lang")
     session["lang"] = new_lang
     ctll.set_lang(session["user_id"], new_lang)
-    update_session_user(ctll)
+    #update_session_user(ctll)
 
     return redirect(url_for("main.settings"))
 
@@ -185,7 +161,7 @@ def update_profile_icon():
     new_img = data.get("imagem")
 
     ctll.set_foto(session["user_id"], new_img)
-    update_session_user(ctll)
+    #update_session_user(ctll)
 
     return {"status": "ok"}
 
@@ -202,7 +178,7 @@ def update_theme():
     new_theme = data.get("tema")
 
     ctll.set_tema(session["user_id"], new_theme)
-    update_session_user(ctll)
+    #update_session_user(ctll)
 
     return {"status": "ok"}
 
@@ -216,29 +192,59 @@ def delete_account():
     repo = UserRepository(connection)
     ctll = UserController(repo)
 
-    user = session["user_data"]
+    user = g.user
     ctll.delete_user(user['id'])
 
-    session.pop("user_id")
-    session.pop('user_data')
+    session.clear()
     return redirect(url_for('main.login'))
 
 # LOGOFF =========================================
 @main.route("/sair")
 def logoff():
-    session.pop("user_id")
-    session.pop('user_data')
+    session.clear()
     return redirect(url_for('main.login'))
 
 
 # LOGIN ==============================================
-@main.before_request
-def verify_user():
-    open_routes = ["main.login", "main.sign_in", "static", "main.register", "main.ping", "documents.robots", "documents.llms", "documents.sitemap", "main.gallery", "main.manual", "main.sets_gallery"]
+PUBLIC_ENDPOINTS = {
+    "main.login",
+    "main.sign_in",
+    "main.register",
+    "main.ping",
+    "documents.gallery",
+    "documents.manual",
+    "documents.sets_gallery",
+    "documents.robots",
+    "documents.llms",
+    "documents.sitemap",
+}
+@app.before_request
+def authenticate_user():
+    endpoint = request.endpoint
+    if endpoint is None:
+        return
 
-    if 'user_id' not in session:
-        if request.endpoint not in open_routes:
-            return redirect(url_for('main.login'))
+    if endpoint == "static" or endpoint in PUBLIC_ENDPOINTS:
+        return
+
+    user_id = session.get("user_id")
+    if user_id is None:
+        g.user = None
+        return
+    
+    connection = get_db_connection()
+    if connection is None:
+        return "Erro ao conectar ao banco de dados.", 500
+    
+    repo = UserRepository(connection)
+    controller = UserController(repo)
+    user = controller.get_user(user_id)
+
+    if not isinstance(user, dict):
+        session.clear()
+        return redirect(url_for("main.login"))
+
+    g.user = user
         
 @main.route("/login", methods=["GET", "POST"])
 def login():
@@ -261,6 +267,7 @@ def login():
             return render_template("login.html", erro="Senha incorreta")
         
         if user:
+            session.clear()
             session["user_id"] = user["id"]
             session["lang"] = user["language"]
             return redirect(url_for("main.home"))
@@ -329,22 +336,19 @@ def register():
 def ping():
     return "ok", 200
 
-def update_session_user(ctll):
-    user = ctll.get_user(session["user_id"])
-    session['user_data'] = user
 
 def update_user(conn, user):
     repo = UserRepository(conn)
     ctll = UserController(repo)
     ctll.edit_user(user['id'], user)
-    update_session_user(ctll)
+
 
 @main.route("/api/theme-music")
 def theme_music():
     user_id = session.get("user_id")
     if not user_id: return {"url": None}
 
-    user = session['user_data']
+    user = g.user
     theme = user["theme"]
 
     if theme == "anubis_temple-theme":

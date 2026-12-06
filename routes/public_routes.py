@@ -1,10 +1,10 @@
-from flask import blueprints, send_from_directory, render_template
+from flask import Blueprint, send_from_directory, render_template
 from utils.json_utils import get_classes_lang, get_full_global_tips
 from services.collection_service import get_all_cards_formated, get_all_sets_formated
 
 from server import app
 
-documents = blueprints.Blueprint('documents', __name__, static_folder='static', template_folder='templates')
+documents = Blueprint('documents', __name__, static_folder='static', template_folder='templates')
 
 @documents.route("/llms.txt")
 def llms():

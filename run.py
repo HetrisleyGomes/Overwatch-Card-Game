@@ -1,8 +1,8 @@
 from server import app, socketio
-from routes.routes import main
+from routes.main_routes import main
 from routes.collection_routes import collection
-from routes.store_route import store
-from routes.routescombate import combate
+from routes.store_routes import store
+from routes.combate_routes import combate
 from routes.public_routes import documents
 
 app.secret_key = "chave_secretissima"
