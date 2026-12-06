@@ -1,4 +1,4 @@
-from flask import blueprints, render_template, request, session, g
+from flask import Blueprint, render_template, request, session, g
 from services.collection_service import card_format
 from services.progress_service import registry_cards
 from services.events_service import get_active_events
@@ -11,7 +11,7 @@ from utils.json_utils import get_global_tips
 
 from routes.routes import update_user
 
-store = blueprints.Blueprint('store', __name__, static_folder='static', template_folder='templates')
+store = Blueprint('store', __name__, static_folder='static', template_folder='templates')
 
 # LOJINHAAAAAA =======================================
 @store.route("/store")

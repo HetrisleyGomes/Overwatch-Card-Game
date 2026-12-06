@@ -1,4 +1,4 @@
-from flask import blueprints, render_template, request, session, redirect, url_for
+from flask import Blueprint, render_template, request, session, redirect, url_for
 from flask_socketio import join_room, emit
 from services.deck_services import  get_deck
 from services.collection_service import card_format, bot_select_card
@@ -10,7 +10,7 @@ from sql.connection import get_db_connection
 from server import socketio
 import random, uuid, math
 
-combate = blueprints.Blueprint('combate', __name__, static_folder='static', template_folder='templates')
+combate = Blueprint('combate', __name__, static_folder='static', template_folder='templates')
 
 
 socket_to_room = {}

@@ -1,4 +1,4 @@
-from flask import blueprints, render_template, request, session, redirect, url_for, g
+from flask import Blueprint, render_template, request, session, redirect, url_for, g
 from services.collection_service import format_inventory, list_user_sets
 from services.deck_services import save_deck_progress, get_deck
 
@@ -6,7 +6,7 @@ from utils.json_utils import get_classes_lang, get_combat_tips, get_global_tips
 
 from sql.connection import get_db_connection
 
-collection = blueprints.Blueprint('collection', __name__, static_folder='static', template_folder='templates')
+collection = Blueprint('collection', __name__, static_folder='static', template_folder='templates')
 
 
 # Inventario =================================
