@@ -92,20 +92,20 @@
             {{ _('home') }}
         </button>
     </a>
-    <a href="{{ url_for('collection_bp.inventory') }}">
+    <a href="{{ url_for('collection.inventory') }}">
         <button class="button premium-button{% if request.endpoint == 'main.inventory' %} ativo{% endif %}"
                 {% if request.endpoint == 'main.inventory' %}disabled{% endif %}>
             {{ _('inventory') }}
         </button>
     </a>
     
-    <a href="{{ url_for('collection_bp.collection') }}">
+    <a href="{{ url_for('collection.collection_page') }}">
         <button class="button premium-button{% if request.endpoint == 'main.collection' %} ativo{% endif %}"
                 {% if request.endpoint == 'main.collection' %}disabled{% endif %}>
             {{ _('collections') }}
         </button>
     </a>
-    <a href="{{ url_for('store_bp.store') }}">
+    <a href="{{ url_for('store.store_page') }}">
         <button class="button premium-button{% if request.endpoint == 'main.store' %} ativo{% endif %}"
                 {% if request.endpoint == 'main.store' %}disabled{% endif %}>
             {{ _('store') }}

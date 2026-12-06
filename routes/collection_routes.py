@@ -6,11 +6,11 @@ from utils.json_utils import get_classes_lang, get_combat_tips, get_global_tips
 
 from sql.connection import get_db_connection
 
-collection_bp = blueprints.Blueprint('collection_bp', __name__, static_folder='static', template_folder='templates')
+collection = blueprints.Blueprint('collection', __name__, static_folder='static', template_folder='templates')
 
 
 # Inventario =================================
-@collection_bp.route("/inventory")
+@collection.route("/inventory")
 def inventory():
     connection = get_db_connection()
     if connection is None:
@@ -28,8 +28,8 @@ def inventory():
     return render_template('inventario.html', user = user, mostrar_todas = show_all, cartas=cards, global_tips=global_tips, classes_tips= classes_tips, combate_tips= combate_tips, lang=lang)
 
 # Coleções =========================================
-@collection_bp.route("/collection")
-def collection():
+@collection.route("/collection")
+def collection_page():
     connection = get_db_connection()
     if connection is None:
         return "Erro ao conectar ao banco de dados.", 500
@@ -42,7 +42,7 @@ def collection():
 
     return render_template('collection.html', user = user, sets =sets_usuario, global_tips=global_tips, lang=lang)
 
-@collection_bp.route("/deck-builder")
+@collection.route("/deck-builder")
 def deck_builder():
     connection = get_db_connection()
     if connection is None:
@@ -54,7 +54,7 @@ def deck_builder():
 
     return render_template('deck_builder.html', cartas=cards, deck=deck)
 
-@collection_bp.route("/save-deck", methods=["POST"])
+@collection.route("/save-deck", methods=["POST"])
 def save_deck():
     connection = get_db_connection()
     if connection is None:
@@ -63,4 +63,4 @@ def save_deck():
     deck_json = request.form.get("deck_data")
     save_deck_progress(connection, deck_json)
 
-    return redirect(url_for("collection_bp.inventory"))
+    return redirect(url_for("collection.inventory"))

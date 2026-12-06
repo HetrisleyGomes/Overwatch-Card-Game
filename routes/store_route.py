@@ -11,11 +11,11 @@ from utils.json_utils import get_global_tips
 
 from routes.routes import update_user
 
-store_bp = blueprints.Blueprint('store_bp', __name__, static_folder='static', template_folder='templates')
+store = blueprints.Blueprint('store', __name__, static_folder='static', template_folder='templates')
 
 # LOJINHAAAAAA =======================================
-@store_bp.route("/store")
-def store():
+@store.route("/store")
+def store_page():
     connection = get_db_connection()
     if connection is None:
         return "Erro ao conectar ao banco de dados.", 500
@@ -37,7 +37,7 @@ def store():
 
     return render_template('loja.html', user = user, ev=event, proms=prom, prom_log=prom_log, imgs=imgs, themes=themes, themes_log=themes_log, max_is_here= max_is_here, global_tips=global_tips)
 
-@store_bp.route("/comprar-pack", methods=["POST"])
+@store.route("/comprar-pack", methods=["POST"])
 def buy_store_item():
     data = request.get_json()
     type = data.get("tipo")
@@ -123,7 +123,7 @@ def buy_store_item():
         "msg": msg
     }
 
-@store_bp.route("/maximilien-vault")
+@store.route("/maximilien-vault")
 def maximilien():
     connection = get_db_connection()
     if connection is None:
@@ -152,7 +152,7 @@ def maximilien():
     return render_template('vault.html', user = user, cartas=cards, vault_data=vault_data, lang=lang, global_tips=global_tips)
 
 
-@store_bp.route("/comprar-carta-vault", methods=["POST"])
+@store.route("/comprar-carta-vault", methods=["POST"])
 def buy_vault_card():
     data = request.get_json()
     card_id = data.get("id")
