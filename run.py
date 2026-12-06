@@ -1,14 +1,14 @@
 from server import app, socketio
 from routes.routes import main
-from routes.collection_routes import collection_bp
-from routes.store_route import store_bp
+from routes.collection_routes import collection
+from routes.store_route import store
 from routes.routescombate import combate
 from routes.public_routes import documents
 
 app.secret_key = "chave_secretissima"
 app.register_blueprint(main)
-app.register_blueprint(collection_bp)
-app.register_blueprint(store_bp)
+app.register_blueprint(collection)
+app.register_blueprint(store)
 app.register_blueprint(combate)
 app.register_blueprint(documents)
 
