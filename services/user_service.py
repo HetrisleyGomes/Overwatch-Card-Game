@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
-from sql.controller.progress_controller import ProgressController
-from sql.repositories.progress_repository import ProgressRepository
+from services.connection_service import get_user_controller
 
 # Atualizar data ===========================================
 def verify_date(user, evento = False):
@@ -125,9 +124,18 @@ def level_up_pack(user, nivel):
         user["packs_comprados_comum"] += 1
         user["packs_comprados_raro"] += 1
 
-def get_battle_cards(conn, user_id):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
+def atualizar_nome(user_id, new_name):
+    ctll = get_user_controller()
+    ctll.set_nome(user_id, new_name)
 
-    cartas = ctll.get_deck(user_id)
-    return cartas
+def atualizar_lang(user_id, new_lang):
+    ctll = get_user_controller()
+    ctll.set_lang(user_id, new_lang)
+
+def atualizar_foto(user_id, new_img):
+    ctll = get_user_controller()
+    ctll.set_foto(user_id, new_img)
+
+def atualizar_tema(user_id, new_tema):
+    ctll = get_user_controller()
+    ctll.set_tema(user_id, new_tema)

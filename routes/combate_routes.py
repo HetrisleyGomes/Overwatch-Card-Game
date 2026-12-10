@@ -5,8 +5,6 @@ from services.collection_service import card_format, bot_select_card
 from services.combate_service import salas, get_user_info, initialize_battle, check_class_and_subclass
 
 from utils.json_utils import get_global_tips
-from sql.connection import get_db_connection
-
 from server import socketio
 import random, uuid, math
 
@@ -29,10 +27,7 @@ def game_room():
 # Buscar Oponentes ==========================================
 @combate.route("/buscar-partida")
 def buscar_partida():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    deck = get_deck(connection)
+    deck = get_deck()
     if len(deck) < 12:
         return redirect(url_for("main.home"))
 
@@ -119,10 +114,7 @@ def leave_room_handler(data):
 # Partida single player
 @combate.route("/buscar-partida-single")
 def buscar_partida_single():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    deck = get_deck(connection)
+    deck = get_deck()
     if len(deck) < 12:
         return redirect(url_for("main.home"))
 

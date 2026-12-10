@@ -1,11 +1,10 @@
 from utils.json_utils import get_characters, get_sets
-from sql.controller.progress_controller import ProgressController
-from sql.repositories.progress_repository import ProgressRepository
+from services.connection_service import get_progress_controller
 
 import random
 
 
-def check_sets(conn, user_id, lang):
+def check_sets(user_id, lang):
     """Verifica se um conjunto de cartas foi completado.
     
     Keyword arguments:
@@ -14,10 +13,9 @@ def check_sets(conn, user_id, lang):
     Return: Retorna o nome dos sets completados, e a quantidade de pontos obtidas
     """
 
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+    ctll = get_progress_controller()
     sets = get_sets()
+
     personagens_usuario = ctll.get_all_cards_id(user_id)
     sets_completos = ctll.get_all_sets(user_id)
     
@@ -27,11 +25,10 @@ def check_sets(conn, user_id, lang):
     for s in sets:
         set_id = s["id"]
 
-        # já completou → ignora
         if set_id in sets_completos:
             continue
 
-        # verifica se tem todos personagens
+        # verificar se tem todos personagens
         completo = all(
             personagem in personagens_usuario
             for personagem in s["personagens"]
@@ -48,7 +45,7 @@ def check_sets(conn, user_id, lang):
     
     return sets_nomes, pontos_sets
 
-def format_inventory(conn, user_id, lang):
+def format_inventory(user_id, lang):
     """Formata as cartas do usuário em um dicionário.
     
     Keyword arguments:
@@ -56,9 +53,7 @@ def format_inventory(conn, user_id, lang):
     - user_id: Identificação do usuário.
     Return: Retorna um dicionário com as cartas.
     """
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+    ctll = get_progress_controller()
     characters = get_characters()
 
     personagens_usuario = ctll.get_all_cards_id(user_id)
@@ -66,34 +61,8 @@ def format_inventory(conn, user_id, lang):
     cartas_view = []
 
     for c in characters:
-        cid = c["id"]
-
-        c_lang = c["lang"][lang]
-        possui = cid in personagens_usuario
-        icon_ref = c.get("icon_ref", False)
-        golden_weapon = c.get("golden_weapon", False)
-        foil = c.get("foil", False)
-        is_event = c.get("evento", False)
-        if is_event and is_event == "extra":
-            is_event = False
-
-        cartas_view.append({
-            "id": cid,
-            "base": c["base"],
-            "nome": c_lang["nome"],
-            "classe": c["classe"],
-            "subclasse": c["subclasse"],
-            "entrada": c_lang["entrada"],
-            "ult_nome": c_lang["ult_nome"],
-            "ult": c_lang["ult"],
-            "raridade": c["raridade"],
-            "img": c["img"],
-            "icon_ref": icon_ref,
-            "is_evento": is_event,
-            "golden_weapon": golden_weapon,
-            "foil": foil,
-            "possui": possui
-        })
+        possui = c["id"] in personagens_usuario
+        cartas_view.append({**format_full_card(c["id"], lang), "possui": possui})
 
     return cartas_view
 
@@ -102,35 +71,11 @@ def get_all_cards_formated(lang):
     cartas_view = []
     
     for c in characters:
-        cid = c["id"]
+        cartas_view.append({**format_full_card(c["id"], lang)})
 
-        c_lang = c["lang"][lang]
-        icon_ref = c.get("icon_ref", False)
-        golden_weapon = c.get("golden_weapon", False)
-        foil = c.get("foil", False)
-        is_event = c.get("evento", False)
-        if is_event and is_event == "extra":
-            is_event = False
-
-        cartas_view.append({
-            "id": cid,
-            "base": c["base"],
-            "nome": c_lang["nome"],
-            "classe": c["classe"],
-            "subclasse": c["subclasse"],
-            "entrada": c_lang["entrada"],
-            "ult_nome": c_lang["ult_nome"],
-            "ult": c_lang["ult"],
-            "raridade": c["raridade"],
-            "img": c["img"],
-            "icon_ref": icon_ref,
-            "is_evento": is_event,
-            "golden_weapon": golden_weapon,
-            "foil": foil,
-        })
     return cartas_view
 
-def list_user_sets(conn, user_id, lang):
+def get_user_sets(user_id, lang):
     """Formata os sets e as cartas do usuário em um dicionário.
     
     Keyword arguments:
@@ -138,139 +83,109 @@ def list_user_sets(conn, user_id, lang):
     - user_id: Identificação do usuário.
     Return: Retorna um dicionário com os sets, cada set tem um dicionário de cartas.
     """
-
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+    ctll = get_progress_controller()
     sets = get_sets()
     characters = get_characters()
+
     personagens_usuario = ctll.get_all_cards_id(user_id)
-    resultado = []
     mapa_characters = {c["id"]: c for c in characters}
 
-    for s in sets:
-        set_name = s["lang"][lang]["nome"]
-        personagens_set = s["personagens"]
-        personagens_set_extra = s.get("other_personagens", [])
+    resultado = []
 
-        completo = all(
-            personagem in personagens_usuario
-            for personagem in personagens_set
-        )
+    for s in sets:
+        personagens_set = s["personagens"]
+        personagens_extra = s.get("other_personagens", [])
+
         progresso = sum(
             1 for p in personagens_set if p in personagens_usuario
         )
 
-        cartas_detalhadas = []
+        completo = progresso == len(personagens_set)
 
-        for cid in personagens_set:
-            c = mapa_characters.get(cid)
-            if not c:
-                continue
-            
-            possui = cid in personagens_usuario
-            is_event = c.get("evento", False)
-            if is_event and is_event == "extra":
-                is_event = False
-            icon_ref = c.get("icon_ref", False)
+        cartas = format_set_cards(
+            personagens_set, mapa_characters, lang, personagens_usuario
+        )
 
-            cartas_detalhadas.append({
-            "id": cid,
-            "nome": c["lang"][lang]["nome"],
-            "raridade": c["raridade"],
-            "img": c["img"],
-            "icon_ref": icon_ref,
-            "evento": is_event,
-            "possui": possui,
-        })
-            
-        cartas_extras = []
-        if personagens_set_extra is not None:
-            for cid in personagens_set_extra:
-                c = mapa_characters.get(cid)
-                if not c:
-                    continue
-
-                possui = cid in personagens_usuario
-                cartas_extras.append({
-                "id": cid,
-                "nome": c["lang"][lang]["nome"],
-                "raridade": c["raridade"],
-                "img": c["img"],
-                "possui": possui,
-            })
+        cartas_extras = format_set_cards(
+            personagens_extra, mapa_characters, lang, personagens_usuario
+        )
 
         set_info = {
-            "nome": set_name,
+            "nome": s["lang"][lang]["nome"],
             "completo": completo,
-            "cartas": cartas_detalhadas,
+            "cartas": cartas,
             "cartas_extra": cartas_extras,
             "progresso": f"{progresso}/{len(personagens_set)}",
-            "progresso_percent": int((progresso/len(personagens_set))*100)
+            "progresso_percent": int((progresso / len(personagens_set)) * 100)
         }
 
         if completo:
             set_info["recompensa"] = s.get("recompensa", {})
 
         resultado.append(set_info)
+
     return resultado
 
 def get_all_sets_formated(lang):
     sets = get_sets()
     characters = get_characters()
+
     mapa_characters = {c["id"]: c for c in characters}
     resultado = []
-    for s in sets:
-        personagens_set = s["personagens"]
-        personagens_set_extra = s.get("other_personagens", [])
-        cartas_sets = []
-        for cid in personagens_set:
-            c = mapa_characters[cid]
-            if not c:
-                continue
-            
-            is_event = c.get("evento", False)
-            if is_event and is_event == "extra":
-                is_event = False
-            icon_ref = c.get("icon_ref", False)
 
-            cartas_sets.append({
+    for s in sets:
+        cartas = format_set_cards(
+            s["personagens"], mapa_characters, lang
+        )
+
+        cartas_extras = format_set_cards(
+            s.get("other_personagens", []), mapa_characters, lang
+        )
+
+        set_info = {
+            "nome": s["lang"][lang]["nome"],
+            "cartas": cartas,
+            "cartas_extra": cartas_extras,
+            "link": s.get("link", False)
+        }
+
+        resultado.append(set_info)
+
+    return resultado
+
+def format_set_cards(personagens, mapa_characters, lang, personagens_usuario=None):
+    cartas = []
+
+    for cid in personagens:
+        c = mapa_characters.get(cid)
+
+        if not c:
+            continue
+
+        is_event = c.get("evento", False)
+        if is_event == "extra":
+            is_event = False
+
+        carta = {
             "id": cid,
             "nome": c["lang"][lang]["nome"],
             "raridade": c["raridade"],
             "img": c["img"],
-            "icon_ref": icon_ref,
-            "evento": is_event
-        })
-            
-        cartas_extras = []
-        if personagens_set_extra is not None:
-            for cid in personagens_set_extra:
-                c = mapa_characters[cid]
-                if not c:
-                    continue
-
-                cartas_extras.append({
-                "id": cid,
-                "nome": c["lang"][lang]["nome"],
-                "raridade": c["raridade"],
-                "img": c["img"]
-            })
-
-        set_info = {
-            "nome": s["lang"][lang]["nome"],
-            "cartas": cartas_sets,
-            "cartas_extra": cartas_extras,
-            "link": s.get('link', False)
+            "possui": cid in personagens_usuario if personagens_usuario is not None else None
         }
 
-        resultado.append(set_info)
-    return resultado
+        if "icon_ref" in c:
+            carta["icon_ref"] = c["icon_ref"]
 
-def card_format(carta_id, lang):
-    characters = get_characters()
-    mapa_characters = {c["id"]: c for c in characters}
-    carta = mapa_characters[carta_id]
+        if is_event:
+            carta["evento"] = is_event
+
+        cartas.append(carta)
+
+    return cartas
+
+def card_format(card_id, lang):
+    carta = get_all_cards_by_id(card_id)
     icon_ref = carta.get("icon_ref", False)
     foil = carta.get("foil", False)
     itens = {
@@ -285,12 +200,25 @@ def card_format(carta_id, lang):
     }
     return itens
 
-def format_full_card(carta, lang):
+def get_all_cards_by_id(card_id):
+    characters = get_characters()
+    mapa_characters = {c["id"]: c for c in characters}
+    carta = mapa_characters[card_id]
+    return carta
+
+def format_full_card(card_id, lang):
+    carta = get_all_cards_by_id(card_id)
+
     icon_ref = carta.get("icon_ref", False)
+    foil = carta.get("foil", False)
+    is_event = carta.get("evento", False)
+    if is_event and is_event == "extra":
+        is_event = False
     card_lang = carta["lang"][lang]
+
     card = {
     'id': carta['id'],
-    "base": carta['base'],
+    'base': carta['base'],
     'nome': card_lang['nome'],
     'entrada': card_lang['entrada'],
     'ult_nome': card_lang['ult_nome'],
@@ -299,7 +227,9 @@ def format_full_card(carta, lang):
     'raridade': carta['raridade'],
     'classe': carta['classe'],
     'subclasse': carta['subclasse'],
-    'icon_ref': icon_ref
+    'icon_ref': icon_ref,
+    'is_event': is_event,
+    'foil': foil
     }
     return card
 

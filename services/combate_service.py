@@ -1,10 +1,8 @@
-from services.user_service import  get_battle_cards
+from services.deck_services import get_deck
 from services.collection_service import card_format, get_pve_cards
 from utils.json_utils import get_classes_lang, get_combat_tips, get_global_tips
 
-from sql.controller.user_controller import UserController
-from sql.repositories.user_repository import UserRepository
-from sql.connection import get_db_connection
+from services.connection_service import get_user_controller
 
 from flask import session
 import random
@@ -20,20 +18,11 @@ salas = {
 }
 
 def get_user_info():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
+    ctll = get_user_controller()
     ctll.get_user(session["user_id"])
 
 def initialize_battle(room_id):
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
+    ctll = get_user_controller()
     lang = session["lang"]
     terms_lang = get_classes_lang(lang)
     combat_tips = get_combat_tips(lang)
@@ -63,7 +52,7 @@ def initialize_battle(room_id):
         'discarded': []
         }
 
-        cartas = get_battle_cards(connection, user_id)
+        cartas = get_deck(user_id)
         for carta_id in cartas:
             carta = card_format(carta_id, lang)
             modelo["deck"].append(carta)

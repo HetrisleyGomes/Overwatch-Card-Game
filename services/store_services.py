@@ -1,7 +1,7 @@
 from utils.json_utils import get_themes, get_promocao, get_characters, get_vault_max
 from utils.date_utils import is_date_active, calculate_last_days, format_end_date
-from sql.controller.progress_controller import ProgressController
-from sql.repositories.progress_repository import ProgressRepository
+from services.connection_service import get_progress_controller
+
 import random
 
 def get_promotion(lang):
@@ -15,13 +15,11 @@ def get_promotion(lang):
         return prom
     return None
 
-def get_user_infos(conn, user_id, info):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+def get_user_infos(user_id, info):
+    ctll = get_progress_controller()
     return ctll.get_user_info(user_id, info)
 
-def buy_pack_promotion(user_id, pack_id, conn):
+def buy_pack_promotion(user_id, pack_id):
     proms = get_promocao()
     prom = next((p for p in proms if p["id"] == pack_id), None)
     personagens = get_characters()
@@ -35,9 +33,7 @@ def buy_pack_promotion(user_id, pack_id, conn):
             cartas.append(carta)
 
     icon = next((p.get("icon") for p in proms if p.get("icon")), None)
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+    ctll = get_progress_controller()
     ctll.buy_item(user_id, pack_id, 'promotion')
     return prom['value'], points, cartas, icon
 
@@ -58,13 +54,11 @@ def format_promotion(prom, lang):
     }
     return set
 
-def buy_theme(user_id, theme_id, conn):
+def buy_theme(user_id, theme_id):
     themes = get_themes()
     theme = next((p for p in themes if p["id"] == theme_id), None)
 
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+    ctll = get_progress_controller()
     ctll.buy_item(user_id, theme_id, 'theme')
     return theme['price']
 
@@ -84,16 +78,12 @@ def get_vault_data_format(vault_data):
     return [end_date, dias_restantes]
 
 
-def get_vault(conn, user_id, vault_atual):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-    
+def get_vault(user_id, vault_atual):
+    ctll = get_progress_controller()
     return ctll.get_vault_cards_data(user_id, vault_atual)
 
-def generate_vault(conn, user_id, vault_atual):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+def generate_vault(user_id, vault_atual):
+    ctll = get_progress_controller()
     return ctll.generate_new_vault(user_id, vault_atual)
 
 def get_new_vault():
@@ -103,7 +93,7 @@ def get_new_vault():
         "chance": [
            { "mitico": 100 },
            { "mitico": 100 },
-           { "mitico": 75, "legado": 25},
+           { "mitico": 50, "legado": 50},
            { "legado": 100 },
            { "legado": 100 },
         ]
@@ -126,8 +116,6 @@ def get_new_vault():
 
     return cartas
 
-def buy_vault_item(conn, user_id, carta_id):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-    
+def buy_vault_item(user_id, carta_id):
+    ctll = get_progress_controller()
     ctll.buy_vault(user_id, carta_id)
