@@ -1,10 +1,9 @@
 from flask import session
 
-from sql.controller.progress_controller import ProgressController
-from sql.repositories.progress_repository import ProgressRepository
+from services.connection_service import get_progress_controller
 
 # REGISTRAR ============================================================
-def registry_cards(conn, cartas, rarity, user):
+def registry_cards(cartas, rarity, user):
     """Busca pelo registro do usuário no progress.json.
     
     Keyword arguments:
@@ -12,10 +11,8 @@ def registry_cards(conn, cartas, rarity, user):
     rarity -- Raridade do pacote.
     Return: None.
     """
-
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
     
+    ctll = get_progress_controller()
     pontos = 0
     xp = 0
 

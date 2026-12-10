@@ -1,24 +1,15 @@
 from flask import Blueprint, render_template, request, session, redirect, url_for, g
-from services.user_service import sum_xp
+from services.user_service import sum_xp, atualizar_nome, atualizar_lang, atualizar_foto, atualizar_tema
 from services.progress_service import registry_cards
 from services.pack_sevice import open_pack, open_event_pack
 from services.collection_service import check_sets
-from services.events_service import is_theres_active_events
-from services.store_services import buy_theme
-from services.inventory_service import user_get_inventory, get_new_img
+from services.inventory_service import user_get_inventory
 from services.translates import get_lang
 from services.home_services import load_home_data
 
-from utils.json_utils import get_classes_lang, get_combat_tips, get_global_tips, get_full_global_tips
-
-from sql.controller.user_controller import UserController
-from sql.repositories.user_repository import UserRepository
-from sql.connection import get_db_connection
-
+from utils.json_utils import get_classes_lang, get_global_tips
 from server import app
 
-from datetime import datetime
-from werkzeug.security import check_password_hash, generate_password_hash
 
 main = Blueprint('main', __name__, static_folder='static', template_folder='templates')
 
@@ -43,11 +34,6 @@ def home():
 # Abrir pacote ========================================
 @main.route("/abrir-pack", methods=["POST"])
 def open_pack_route():
-    # backend
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
     lang = session['lang']
     user = g.user
 
@@ -61,8 +47,8 @@ def open_pack_route():
     else:
         cartas = open_pack(pack_type, lang)
 
-    user = registry_cards(connection, cartas, pack_type, user)
-    sets, points = check_sets(connection, user['id'], lang)
+    user = registry_cards(cartas, pack_type, user)
+    sets, points = check_sets(user['id'], lang)
     user['pontos'] += points
     update_user(connection, user)
 
@@ -94,8 +80,6 @@ def result_pack():
     sets, sets_points = session.pop("sets")
 
     user, level_uped = sum_xp(user, xp_gained)
-    update_user(connection, user)
-
     lang = session['lang']
     classes_tips = get_classes_lang(lang)
     
@@ -105,243 +89,44 @@ def result_pack():
 # Configurações =========================================
 @main.route("/settings")
 def settings():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
     user = g.user
     lang = session["lang"]
 
-    inventory = user_get_inventory(connection, user["id"])
+    inventory = user_get_inventory(user["id"])
     global_tips = get_global_tips(lang, "settings")
 
     return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips)
 
 @main.route("/atualizar-nome", methods=["POST"])
 def update_name():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
-
     new_name = request.form.get("novo_nome")
-    ctll.set_nome(session["user_id"], new_name)
-    #update_session_user(ctll)
-
+    atualizar_nome(session["user_id"], new_name)
     return redirect(url_for("main.settings"))
 
 @main.route("/atualizar-lang", methods=["POST"])
 def update_lang():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
-
     new_lang = request.form.get("lang")
     session["lang"] = new_lang
-    ctll.set_lang(session["user_id"], new_lang)
-    #update_session_user(ctll)
-
+    atualizar_lang(session["user_id"], new_lang)
     return redirect(url_for("main.settings"))
 
 @main.route("/atualizar-foto", methods=["POST"])
 def update_profile_icon():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
-
     data = request.get_json()
     new_img = data.get("imagem")
-
-    ctll.set_foto(session["user_id"], new_img)
-    #update_session_user(ctll)
-
+    atualizar_foto(session["user_id"], new_img)
     return {"status": "ok"}
 
 @main.route("/atualizar-tema", methods=["POST"])
 def update_theme():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
-
     data = request.get_json()
     new_theme = data.get("tema")
-
-    ctll.set_tema(session["user_id"], new_theme)
-    #update_session_user(ctll)
-
+    atualizar_tema(session["user_id"], new_theme)
     return {"status": "ok"}
-
-# EXCLUIR CONTA =======================================
-@main.route("/excluir-perfil", methods=["POST"])
-def delete_account():
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
-    repo = UserRepository(connection)
-    ctll = UserController(repo)
-
-    user = g.user
-    ctll.delete_user(user['id'])
-
-    session.clear()
-    return redirect(url_for('main.login'))
-
-# LOGOFF =========================================
-@main.route("/sair")
-def logoff():
-    session.clear()
-    return redirect(url_for('main.login'))
-
-
-# LOGIN ==============================================
-PUBLIC_ENDPOINTS = {
-    "main.login",
-    "main.sign_in",
-    "main.register",
-    "main.ping",
-    "documents.gallery",
-    "documents.manual",
-    "documents.sets_gallery",
-    "documents.robots",
-    "documents.llms",
-    "documents.sitemap",
-}
-@app.before_request
-def authenticate_user():
-    endpoint = request.endpoint
-    if endpoint is None:
-        return
-
-    if endpoint == "static" or endpoint in PUBLIC_ENDPOINTS:
-        return
-
-    user_id = session.get("user_id")
-    if user_id is None:
-        g.user = None
-        return
-    
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-    
-    repo = UserRepository(connection)
-    controller = UserController(repo)
-    user = controller.get_user(user_id)
-
-    if not isinstance(user, dict):
-        session.clear()
-        return redirect(url_for("main.login"))
-
-    g.user = user
-        
-@main.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        email = request.form.get("email")
-        password = str(request.form.get("senha"))
-
-        connection = get_db_connection()
-        if connection is None:
-            return "Erro ao conectar ao banco de dados.", 500
-
-        repo = UserRepository(connection)
-        ctll = UserController(repo)
-
-        user = ctll.find_user(email)
-        if user is None or user == "'NoneType' object is not iterable":
-            return render_template("login.html", erro="Usuário não encontrado")
-        
-        if not check_password_hash(user["senha"], password):
-            return render_template("login.html", erro="Senha incorreta")
-        
-        if user:
-            session.clear()
-            session["user_id"] = user["id"]
-            session["lang"] = user["language"]
-            return redirect(url_for("main.home"))
-        
-    return render_template("login.html")
-
-@main.route("/registrar", methods=["GET"])
-def sign_in():
-    return render_template("registro.html")
-
-@main.route("/registrar", methods=["POST"])
-def register():
-    if request.method == "POST":
-        name = request.form.get("nome")
-        email = request.form.get("email")
-        password = request.form.get("senha")
-        lang = request.form.get("lang")
-        password_confirm = request.form.get("confirmar_senha")
-
-        connection = get_db_connection()
-        if connection is None:
-            return "Erro ao conectar ao banco de dados.", 500
-
-        repo = UserRepository(connection)
-        ctll = UserController(repo)
-
-        # validar senha
-        if password != password_confirm:
-            return render_template("registro.html", erro="As senhas não coincidem")
-
-        if len(password) < 4:
-            return render_template("registro.html", erro="Senha muito curta")
-
-        # email já existe
-        if ctll.check_email(email):
-            return render_template("registro.html", erro="Email já cadastrado")
-        # hash da senha
-        password_hash = generate_password_hash(password)
-
-        has_event = 0 
-        if is_theres_active_events(): 
-            has_event = 1
-        
-        user = {
-            "nome": name,
-            "email": email,
-            "senha": password_hash,
-            "lang": lang,
-            "ultimo_login": datetime.now().strftime("%Y-%m-%d"),
-            "packs_evento": has_event
-        }
-        
-        user_id = ctll.create_user(user)
-        get_new_img(connection, user_id, "f1")
-        get_new_img(connection, user_id, "f2")
-        buy_theme(user_id, 'default', connection)
-        # login automático
-        session["user_id"] = user_id
-        session["lang"] = lang
-
-        return redirect(url_for("main.home"))
-
-    return render_template("registro.html")
 
 @main.route("/ping")
 def ping():
     return "ok", 200
-
-
-def update_user(conn, user):
-    repo = UserRepository(conn)
-    ctll = UserController(repo)
-    ctll.edit_user(user['id'], user)
-
 
 @main.route("/api/theme-music")
 def theme_music():

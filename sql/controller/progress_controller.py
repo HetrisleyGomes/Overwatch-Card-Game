@@ -29,7 +29,7 @@ class ProgressController:
             return str(e)
 
 
-    def get_deck(self, user_id):
+    def get_user_deck(self, user_id):
         return self.__repository.get_deck(user_id)
 
     def set_deck(self, user_id, deck_novo):

@@ -9,8 +9,6 @@ from sql.connection import get_db_connection
 
 from utils.json_utils import get_global_tips
 
-from routes.routes import update_user
-
 store = Blueprint('store', __name__, static_folder='static', template_folder='templates')
 
 # LOJINHAAAAAA =======================================
@@ -21,7 +19,7 @@ def store_page():
         return "Erro ao conectar ao banco de dados.", 500
 
     user = g.user
-    lang = session["lang"]
+    lang = session.get("lang", "br")
 
     event = get_active_events(lang)
     imgs = icon_view(connection, user["id"], user["nivel"], event["id"] if event else None, lang)
@@ -39,10 +37,16 @@ def store_page():
 
 @store.route("/comprar-pack", methods=["POST"])
 def buy_store_item():
-    data = request.get_json()
-    type = data.get("tipo")
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return {
+            "success": False,
+            "erro": "Dados da compra inválidos."
+        }, 400
+
+    item_type = data.get("tipo")
     id_item = data.get("id")
-    amount = data.get("amount")
+    amount = int(data.get("amount"))
     buy_with_impetos = data.get("buy_with_impetos")
 
     connection = get_db_connection()
@@ -50,7 +54,7 @@ def buy_store_item():
         return "Erro ao conectar ao banco de dados.", 500
 
     user = g.user
-    lang = session["lang"]
+    lang = session.get("lang", "br")
 
     if not user:
         return {"success": False, "erro": "Usuário não encontrado"}
@@ -58,7 +62,7 @@ def buy_store_item():
     price = 0
     msg = "Compra realizada!"
     # 💰 regra de compra
-    if type == "pack":
+    if item_type == "pack":
         if id_item == "comum":
             price = 100
             user["packs_comprados_comum"] += 1
@@ -68,11 +72,11 @@ def buy_store_item():
         elif id_item == "radiante":
             price = 1000
             user["packs_comprados_radiante"] +=1
-        elif type == "especial":
+        elif id_item == "especial":
                 price = 300
                 user["packs_evento"] += 1
 
-    elif type == "extra":
+    elif item_type == "extra":
         if id_item == "daily_bonus":
             user["pontos"] += 60
             user["has_already_get_daily_bonus"] = True
@@ -81,7 +85,7 @@ def buy_store_item():
             user["bloqueio_ofensiva"] += amount
             price = 100 * amount
     
-    elif type == 'pontos':
+    elif item_type == 'pontos':
         if id_item == '1':
             price = 1
             user["pontos"] += 300
@@ -89,7 +93,7 @@ def buy_store_item():
             price = 3
             user["pontos"] += 1000
     
-    elif type == 'icone':
+    elif item_type == 'icone':
         imgs = get_img_logos()
         img = next(i for i in imgs if i["id"] == id_item)
 
@@ -97,7 +101,7 @@ def buy_store_item():
         get_new_img(connection, user["id"], id_item)
         msg = "Icone " + img["lang"][lang]["nome"] + ' adquirido!'
 
-    elif type == 'promotion_pack':
+    elif item_type == 'promotion_pack':
         price, pontos, cartas, icons = buy_pack_promotion(user['id'], id_item, connection)
         user = registry_cards(connection, cartas, "none", user)
         if icons:
@@ -107,7 +111,7 @@ def buy_store_item():
             user["pontos"] += pontos
         msg = "Pack promocional adquirido!"
     
-    elif type == 'theme':
+    elif item_type == 'theme':
         price = buy_theme(user['id'], id_item, connection)
 
     if buy_with_impetos:
@@ -115,7 +119,7 @@ def buy_store_item():
     else:
         user["pontos"] -= price
 
-    update_user(connection, user)
+    #update_user(connection, user)
 
     return {
         "success": True,
@@ -134,6 +138,8 @@ def maximilien():
 
     cards = []
     current_vault = get_max_vault_infos()
+    if not current_vault:
+        return "Nenhum cofre ativo", 404
     cards_raw = get_vault(connection, user['id'], current_vault)
 
     if cards_raw is None:
@@ -154,7 +160,12 @@ def maximilien():
 
 @store.route("/comprar-carta-vault", methods=["POST"])
 def buy_vault_card():
-    data = request.get_json()
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return {
+            "success": False,
+            "erro": "Dados da compra inválidos."
+        }, 400
     card_id = data.get("id")
     connection = get_db_connection()
     if connection is None:
@@ -172,7 +183,7 @@ def buy_vault_card():
     user = registry_cards(connection, [card_format(card_id, lang)], "none", user)
     buy_vault_item(connection, user['id'], card_id)
     user["pontos"] -= price
-    update_user(connection, user)
+    #update_user(connection, user)
 
     return {
         "success": True,

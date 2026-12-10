@@ -1,17 +1,15 @@
 from utils.json_utils import get_icons, get_themes
-from sql.controller.progress_controller import ProgressController
-from sql.repositories.progress_repository import ProgressRepository
+from services.connection_service import get_progress_controller
 
 # INVENTÁRIOS ==================================================
 def get_img_logos():
     imgs = get_icons()
     return imgs
 
-def user_get_inventory(conn, user_id):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-    
+def user_get_inventory(user_id):
+    ctll = get_progress_controller()
     icons = get_icons()
+
     user_icons = ctll.get_user_icons(user_id)
     icons_user = []
 
@@ -35,11 +33,10 @@ def user_get_inventory(conn, user_id):
     player_inventory = {"icons": icons_user, "themes": themes_user}
     return player_inventory
 
-def icon_view(conn, user_id, nivel, event, lang):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+def icon_view(user_id, nivel, event, lang):
+    ctll = get_progress_controller()
     icons = get_icons()
+
     user_inv = ctll.get_user_icons(user_id)
     progress = ctll.get_all_sets(user_id)
 
@@ -98,8 +95,6 @@ def themes_view(lang, temas):
         })
     return result
 
-def get_new_img(conn, user_id, img_id):
-    repo = ProgressRepository(conn)
-    ctll = ProgressController(repo)
-
+def get_new_img(user_id, img_id):
+    ctll = get_progress_controller()
     ctll.set_icon(user_id, img_id)
