@@ -1,6 +1,10 @@
-from utils.json_utils import get_themes, get_promocao, get_characters, get_vault_max
+from utils.json_utils import get_themes, get_promocao, get_characters, get_vault_max, get_global_tips
 from utils.date_utils import is_date_active, calculate_last_days, format_end_date
+
 from services.connection_service import get_progress_controller
+from services.events_service import get_active_events
+from services.inventory_service import icon_view, themes_view
+from services.user_service import user_merge_data
 
 import random
 
@@ -119,3 +123,29 @@ def get_new_vault():
 def buy_vault_item(user_id, carta_id):
     ctll = get_progress_controller()
     ctll.buy_vault(user_id, carta_id)
+
+def get_store_data(user, lang):
+    merged_user = user_merge_data(user)
+    event = get_active_events(lang)
+    imgs = icon_view(user["id"], merged_user["nivel"], event["id"] if event else None, lang)
+
+    themes_log = get_user_infos(user["id"], 'theme')
+    themes = themes_view(lang, themes_log)
+
+    prom = get_promotion(lang)
+    prom_log = get_user_infos(user["id"], 'promotion')
+
+    max_is_here = True if get_max_vault_infos() else False
+    global_tips = get_global_tips(lang, "store")
+
+    return {
+        "user": merged_user,
+        "ev": event, 
+        "proms": prom,
+        "prom_log": prom_log, 
+        "imgs": imgs,
+        "themes": themes, 
+        "themes_log": themes_log, 
+        "max_is_here": max_is_here,
+        "global_tips":global_tips
+    }

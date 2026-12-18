@@ -9,29 +9,17 @@ class UserRepository:
         cursor.execute(
             """
                INSERT INTO "user"
-                (nome, email, senha, pontos, impetos, xp, nivel, language, ultimo_login, streak, profile_img, theme, packs_diarios_abertos, contador_packs_comuns, packs_comprados_comum, packs_comprados_raro, packs_comprados_radiante, has_already_get_daily_bonus, packs_evento, bloqueio_ofensiva)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                (nome, email, senha, language, profile_img, theme, codigo_amizade)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
            """, (
                 user["nome"],
                 user["email"],
                 user["senha"],
-                150,
-                0,
-                0,
-                1,
                 user["lang"],
                 user["ultimo_login"],
-                1,
                 'logo.png',
                 'default-theme',
-                2,
-                4,
-                0,
-                0,
-                0,
-                False,
-                user["packs_evento"],
-                0
+                '000000',
             )
         )
         self.__conn.commit()
@@ -53,7 +41,7 @@ class UserRepository:
         cursor = self.__conn.cursor()
         cursor.execute(
             """
-            SELECT "id", "nome", "pontos", "impetos", "xp", "nivel", "language", "ultimo_login", "streak", "profile_img", "theme", "packs_diarios_abertos", "contador_packs_comuns", "packs_comprados_comum", "packs_comprados_raro", "packs_comprados_radiante", "has_already_get_daily_bonus", "packs_evento", "bloqueio_ofensiva"
+            SELECT "id", "nome", "language", "profile_img", "theme","codigo_amizade"
             FROM "user"
             WHERE id = %s
             """,
@@ -128,80 +116,18 @@ class UserRepository:
             """
             UPDATE "user"
             SET nome = %s,
-            pontos = %s,
-            impetos = %s,
-            xp = %s,
-            nivel = %s,
-            ultimo_login = %s,
-            streak = %s,
             profile_img = %s,
             theme = %s,
-            packs_diarios_abertos = %s,
-            contador_packs_comuns = %s,
-            packs_comprados_comum = %s,
-            packs_comprados_raro = %s,
-            packs_comprados_radiante = %s,
-            has_already_get_daily_bonus = %s,
-            packs_evento = %s,
-            bloqueio_ofensiva = %s
             WHERE id = %s
             """, (
                 user["nome"],
-                user["pontos"],
-                user["impetos"],
-                user["xp"],
-                user["nivel"],
-                user["ultimo_login"],
-                user["streak"],
                 user["profile_img"],
                 user["theme"],
-                user["packs_diarios_abertos"],
-                user["contador_packs_comuns"],
-                user["packs_comprados_comum"],
-                user["packs_comprados_raro"],
-                user["packs_comprados_radiante"],
-                user["has_already_get_daily_bonus"],
-                user["packs_evento"],
-                user["bloqueio_ofensiva"],
                 id
             )
         )
         self.__conn.commit()
         cursor.close()
-
-    def daily_update(self, user):
-        cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            UPDATE "user"
-            SET
-            pontos = %s,
-            ultimo_login = %s,
-            streak = %s,
-            packs_diarios_abertos = %s,
-            packs_comprados_comum = %s,
-            packs_comprados_raro = %s,
-            has_already_get_daily_bonus = %s,
-            packs_evento = %s,
-            bloqueio_ofensiva = %s
-            WHERE id = %s
-            """, (
-
-                user["pontos"] ,
-                user["ultimo_login"],
-                user["streak"],
-                user["packs_diarios_abertos"],
-                user["packs_comprados_comum"],
-                user["packs_comprados_raro"],
-                user["has_already_get_daily_bonus"],
-                user["packs_evento"],
-                user["bloqueio_ofensiva"],
-                user['id']
-            )
-        )
-        self.__conn.commit()
-        cursor.close()
-
 
     def set_nome(self, id, nome):
         cursor = self.__conn.cursor()
@@ -254,45 +180,6 @@ class UserRepository:
             )
             self.__conn.commit()
             cursor.close()
-    
-    def set_points(self, id, valor):
-        cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            UPDATE "user"
-            SET pontos = %s
-            WHERE id = %s
-            """,
-            (valor, id)
-        )
-        self.__conn.commit()
-        cursor.close()
-    
-    def set_contador_packs(self, id, valor):
-        cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            UPDATE "user"
-            SET contador_packs_comuns = %s
-            WHERE id = %s
-            """,
-            (valor, id)
-        )
-        self.__conn.commit()
-        cursor.close()
-
-    def set_bonus_diario(self, id, valor):
-        cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            UPDATE "user"
-            SET has_already_get_daily_bonus = %s
-            WHERE id = %s
-            """,
-            (valor, id)
-        )
-        self.__conn.commit()
-        cursor.close()
 
     def delete_user(self, id):
         cursor = self.__conn.cursor()

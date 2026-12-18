@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
-from services.connection_service import get_user_controller
+from flask import session
+from services.connection_service import get_user_controller, get_data_controller
 
 # Atualizar data ===========================================
 def verify_date(user, evento = False):
@@ -139,3 +140,7 @@ def atualizar_foto(user_id, new_img):
 def atualizar_tema(user_id, new_tema):
     ctll = get_user_controller()
     ctll.set_tema(user_id, new_tema)
+
+def user_merge_data(user):
+    user_data = get_data_controller().get_user_data(int(user["id"]))
+    return { **user, **user_data }

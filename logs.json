@@ -106,6 +106,6 @@
     },{
         "version": "0.2.0",
         "date": "01-01-2027",
-        "description": "PERSEGUINDO SOMBRAS\n[REFACTOR] O arquivo routes foi fatorado em routes, collection_routes e store_routes."
+        "description": "PERSEGUINDO SOMBRAS\n[REFACTOR] O arquivo routes foi fatorado em Main_routes, collection_routes, store_routes e login_routes; Refatoração no banco de dados, a tabela usuário agora tem os dados fixos e de valores menos voláteis."
     }
 ]

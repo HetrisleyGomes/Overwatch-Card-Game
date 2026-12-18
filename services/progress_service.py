@@ -1,9 +1,9 @@
 from flask import session
 
-from services.connection_service import get_progress_controller
+from services.connection_service import get_progress_controller, get_data_controller
 
 # REGISTRAR ============================================================
-def registry_cards(cartas, rarity, user):
+def registry_cards(cartas, rarity, user_id):
     """Busca pelo registro do usuário no progress.json.
     
     Keyword arguments:
@@ -13,16 +13,18 @@ def registry_cards(cartas, rarity, user):
     """
     
     ctll = get_progress_controller()
+    ctll_data = get_data_controller()
     pontos = 0
     xp = 0
+    user_data = ctll_data.get_user_data(user_id)
 
     # Registra as cartas
-    personagens_set = ctll.get_all_cards_id(user['id'])
+    personagens_set = ctll.get_all_cards_id(user_id)
     for c in cartas:
         cid = c["id"] if c.get("id") else c["carta_id"]
         if cid not in personagens_set:
             personagens_set.append(cid)
-            ctll.set_card(user['id'], cid)
+            ctll.set_card(user_id, cid)
         else:
             pontos += rarity_convert(c["raridade"])
         
@@ -30,31 +32,33 @@ def registry_cards(cartas, rarity, user):
 
     # Faz o controle dos pacotes
     if rarity == "comum":
-        if user["packs_diarios_abertos"] > 0:
-            if user["contador_packs_comuns"] < 6:
-                user["contador_packs_comuns"] += 1
-            user["packs_diarios_abertos"] -= 1
-        elif user["packs_comprados_comum"] > 0:
-            user["packs_comprados_comum"] -= 1
+        if user_data["packs_diarios_abertos"] > 0:
+            if user_data["contador_packs_comuns"] < 6:
+                user_data["contador_packs_comuns"] += 1
+            user_data["packs_diarios_abertos"] -= 1
+        elif user_data["packs_comprados_comum"] > 0:
+            user_data["packs_comprados_comum"] -= 1
     elif rarity == "raro":
-        if user["contador_packs_comuns"] >= 6:
-            user["contador_packs_comuns"] = 0
-        elif user["packs_comprados_raro"] > 0:
-            user["packs_comprados_raro"] -= 1
+        if user_data["contador_packs_comuns"] >= 6:
+            user_data["contador_packs_comuns"] = 0
+        elif user_data["packs_comprados_raro"] > 0:
+            user_data["packs_comprados_raro"] -= 1
     elif rarity == "radiante":
-        user["packs_comprados_radiante"] -= 1
+        user_data["packs_comprados_radiante"] -= 1
     elif rarity == "evento":
-        user["packs_evento"] -= 1
+        user_data["packs_evento"] -= 1
 
-    if user["nivel"] <= 5:
+    if user_data["nivel"] <= 5:
         pontos = int(pontos*2)
-    elif user['nivel'] <=8:
+    elif user_data['nivel'] <=8:
         pontos = int(pontos * 1.5)
-    user["pontos"] += pontos
+
+    
+    user_data["pontos"] += pontos
+    ctll_data.edit_user_data(user_id, user_data)
     session["xp_obtido"] = xp
     session["pontos_obtidos"] = pontos
 
-    return user
 
 def rarity_convert(rarity):
     """Converte a raridade das cartas repetidas em um valor de pontos.

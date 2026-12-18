@@ -39,13 +39,6 @@ class UserController:
         except Exception as e:
             return str(e)
         
-    def change_points(self, id, points):
-        try:
-            self.__repository.set_points(id, points)
-            return True
-        except Exception as e:
-            return str(e)
-        
     def set_nome(self, id, nome):
         try:
             self.__repository.set_nome(id, nome)
@@ -73,14 +66,7 @@ class UserController:
             return True
         except Exception as e:
             return str(e)
-        
-    def daily_update(self, user):
-        try:
-            self.__repository.daily_update(user)
-            return True
-        except Exception as e:
-            return str(e)
-    
+
     def delete_user(self, id):
         try:
             self.__repository.delete_user(id)
@@ -117,20 +103,10 @@ class UserController:
             user = {
                 "id": i[0],
                 "nome": i[1],
-                "pontos": i[2],
-                "impetos": i[3],
-                "xp": i[4],
-                "nivel": i[5],
-                "lang": i[6],
-                "ultimo_login": i[7],
-                "streak": i[8],
-                "profile_img": i[9],
-                "packs_diarios_abertos": i[10],
-                "contador_packs_comuns": i[11],
-                "packs_comprados_comum": i[12],
-                "packs_comprados_raro": i[13],
-                "has_already_get_daily_bonus": i[14],
-                "packs_evento": i[15],
+                "lang": i[2],
+                "profile_img": i[3],
+                "theme": i[4],
+                "codigo_amizade": i[5],
             }
             formated.append(user)
         return formated
