@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, request, session, redirect, url_for
+from flask import Blueprint, render_template, request, session, redirect, url_for, g
 from flask_socketio import join_room, emit
+from services.user_service import user_merge_data
 from services.deck_services import  get_deck
 from services.collection_service import card_format, bot_select_card
 from services.combate_service import salas, get_user_info, initialize_battle, check_class_and_subclass
@@ -18,10 +19,10 @@ socket_to_user = {}
 # BATALHAS ==============================================
 @combate.route("/game_room")
 def game_room():
-    user = session['user_data']
+    user = g.user
     lang = session['lang']
     global_tips = get_global_tips(lang, "game_room")
-    return render_template("/combat/game_room.html", user = user, global_tips=global_tips)
+    return render_template("/combat/game_room.html", user = user_merge_data(user), global_tips=global_tips)
 
 
 # Buscar Oponentes ==========================================

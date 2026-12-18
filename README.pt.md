@@ -39,8 +39,12 @@ Overwatch-Card-Game
 │
 ├── data/
 ├── routes/
-│   ├── routes.py
-│   └── routescombate.py
+│   ├── collection_routes.py
+│   ├── combate_routes.py
+│   ├── login_routes.py
+│   ├── main_routes.py
+│   ├── public_routes.py
+│   └── store_routes.py
 ├── services/
 ├── sql/
 │   ├── controller/
@@ -58,6 +62,7 @@ Overwatch-Card-Game
 ├── translate/
 ├── utils/
 │
+├── requirements.txt
 ├── config.py
 ├── server.py
 └── run.py

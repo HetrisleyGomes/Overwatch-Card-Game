@@ -99,17 +99,14 @@ def get_user_sets(user_id, lang):
         progresso = sum(
             1 for p in personagens_set if p in personagens_usuario
         )
-
         completo = progresso == len(personagens_set)
 
         cartas = format_set_cards(
             personagens_set, mapa_characters, lang, personagens_usuario
         )
-
         cartas_extras = format_set_cards(
             personagens_extra, mapa_characters, lang, personagens_usuario
         )
-
         set_info = {
             "nome": s["lang"][lang]["nome"],
             "completo": completo,
@@ -137,18 +134,15 @@ def get_all_sets_formated(lang):
         cartas = format_set_cards(
             s["personagens"], mapa_characters, lang
         )
-
         cartas_extras = format_set_cards(
             s.get("other_personagens", []), mapa_characters, lang
         )
-
         set_info = {
             "nome": s["lang"][lang]["nome"],
             "cartas": cartas,
             "cartas_extra": cartas_extras,
             "link": s.get("link", False)
         }
-
         resultado.append(set_info)
 
     return resultado
@@ -158,7 +152,6 @@ def format_set_cards(personagens, mapa_characters, lang, personagens_usuario=Non
 
     for cid in personagens:
         c = mapa_characters.get(cid)
-
         if not c:
             continue
 
@@ -176,12 +169,10 @@ def format_set_cards(personagens, mapa_characters, lang, personagens_usuario=Non
 
         if "icon_ref" in c:
             carta["icon_ref"] = c["icon_ref"]
-
         if is_event:
             carta["evento"] = is_event
 
         cartas.append(carta)
-
     return cartas
 
 def card_format(card_id, lang):
@@ -189,14 +180,14 @@ def card_format(card_id, lang):
     icon_ref = carta.get("icon_ref", False)
     foil = carta.get("foil", False)
     itens = {
-    'carta_id': carta['id'],
-    'carta_nome': carta["lang"][lang]['nome'],
-    'carta_img': carta['img'],
-    'raridade': carta['raridade'],
-    'classe': carta['classe'],
-    'subclasse': carta['subclasse'],
-    'icon_ref': icon_ref,
-    'foil': foil
+        'carta_id': carta['id'],
+        'carta_nome': carta["lang"][lang]['nome'],
+        'carta_img': carta['img'],
+        'raridade': carta['raridade'],
+        'classe': carta['classe'],
+        'subclasse': carta['subclasse'],
+        'icon_ref': icon_ref,
+        'foil': foil
     }
     return itens
 
@@ -217,19 +208,19 @@ def format_full_card(card_id, lang):
     card_lang = carta["lang"][lang]
 
     card = {
-    'id': carta['id'],
-    'base': carta['base'],
-    'nome': card_lang['nome'],
-    'entrada': card_lang['entrada'],
-    'ult_nome': card_lang['ult_nome'],
-    'ult': card_lang['ult'],
-    'img': carta['img'],
-    'raridade': carta['raridade'],
-    'classe': carta['classe'],
-    'subclasse': carta['subclasse'],
-    'icon_ref': icon_ref,
-    'is_event': is_event,
-    'foil': foil
+        'id': carta['id'],
+        'base': carta['base'],
+        'nome': card_lang['nome'],
+        'entrada': card_lang['entrada'],
+        'ult_nome': card_lang['ult_nome'],
+        'ult': card_lang['ult'],
+        'img': carta['img'],
+        'raridade': carta['raridade'],
+        'classe': carta['classe'],
+        'subclasse': carta['subclasse'],
+        'icon_ref': icon_ref,
+        'is_event': is_event,
+        'foil': foil
     }
     return card
 

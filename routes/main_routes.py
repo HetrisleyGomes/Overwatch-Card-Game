@@ -1,13 +1,13 @@
 from flask import Blueprint, render_template, request, session, redirect, url_for, g
-from services.user_service import sum_xp, atualizar_nome, atualizar_lang, atualizar_foto, atualizar_tema
+from services.user_service import atualizar_nome, atualizar_lang, atualizar_foto, atualizar_tema, user_merge_data
 from services.progress_service import registry_cards
 from services.pack_sevice import open_pack, open_event_pack
 from services.collection_service import check_sets
 from services.inventory_service import user_get_inventory
 from services.translates import get_lang
-from services.home_services import load_home_data
+from services.home_services import load_home_data, load_pack_data
 
-from utils.json_utils import get_classes_lang, get_global_tips
+from utils.json_utils import get_global_tips
 from server import app
 
 
@@ -25,6 +25,7 @@ def inject_translations():
 # Rota principal ========================================
 @main.route('/')
 def home():
+    print("veio?")
     lang = session["lang"]
     user = g.user
     data = load_home_data(user, lang)
@@ -47,10 +48,10 @@ def open_pack_route():
     else:
         cartas = open_pack(pack_type, lang)
 
-    user = registry_cards(cartas, pack_type, user)
+    registry_cards(cartas, pack_type, user["id"])
     sets, points = check_sets(user['id'], lang)
     user['pontos'] += points
-    update_user(connection, user)
+    #update_user(connection, user)
 
     session["ultimo_pack"] = cartas
     session["sets"] = [sets, points]
@@ -66,24 +67,12 @@ def open_pack_route():
 def result_pack():
     if "ultimo_pack" not in session:
         return redirect(url_for("main.home"))
-    
-    connection = get_db_connection()
-    if connection is None:
-        return "Erro ao conectar ao banco de dados.", 500
-
     user = g.user
-
-    cards = session.pop("ultimo_pack")
-    rarity = session.pop("ultimo_pack_rarity")
-    points = session.pop("pontos_obtidos")
-    xp_gained = session.pop("xp_obtido")
-    sets, sets_points = session.pop("sets")
-
-    user, level_uped = sum_xp(user, xp_gained)
     lang = session['lang']
-    classes_tips = get_classes_lang(lang)
+
+    data = load_pack_data(user, lang)
     
-    return render_template("resultado.html", cartas = cards, user = user, tipo_pack=rarity, pontos=points, sets=sets, pontos_sets=sets_points, xp_obtido=xp_gained, xp_final=user['xp'], nivel=user['nivel'], level_uped=level_uped, classes_tips=classes_tips)
+    return render_template("resultado.html", **data)
 
 
 # Configurações =========================================
@@ -95,7 +84,7 @@ def settings():
     inventory = user_get_inventory(user["id"])
     global_tips = get_global_tips(lang, "settings")
 
-    return render_template('settings.html', user = user, inv=inventory, lang=lang, global_tips=global_tips)
+    return render_template('settings.html', user = user_merge_data(user), inv=inventory, lang=lang, global_tips=global_tips)
 
 @main.route("/atualizar-nome", methods=["POST"])
 def update_name():
