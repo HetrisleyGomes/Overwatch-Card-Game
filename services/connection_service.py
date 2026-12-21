@@ -9,23 +9,23 @@ from sql.repositories.user_data_repository import UserDataRepository
 from sql.controller.progress_controller import ProgressController
 from sql.repositories.progress_repository import ProgressRepository
 
-def get_user_controller():
+from sql.controller.mail_controller import MailController
+from sql.repositories.mail_repository import MailRepository
+
+def create_conn():
     conn = get_db_connection()
     if conn is None:
         raise ConnectionError("Erro de conexão.")
+    return conn
 
-    return UserController(UserRepository(conn))
+def get_user_controller():
+    return UserController(UserRepository(create_conn()))
 
 def get_progress_controller():
-    conn = get_db_connection()
-    if conn is None:
-        raise ConnectionError("Erro de conexão.")
-
-    return ProgressController(ProgressRepository(conn))
+    return ProgressController(ProgressRepository(create_conn()))
 
 def get_data_controller():
-    conn = get_db_connection()
-    if conn is None:
-        raise ConnectionError("Erro de conexão.")
+    return UserDataController(UserDataRepository(create_conn()))
 
-    return UserDataController(UserDataRepository(conn))
+def get_mail_controller():
+    return MailController(MailRepository(create_conn()))

@@ -98,3 +98,16 @@ CREATE TABLE IF NOT EXISTS "user_vault"(
   FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS "user_inbox" (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+
+    type VARCHAR(50) NOT NULL,
+    title VARCHAR(100),
+    message TEXT,
+
+    data JSONB,
+
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

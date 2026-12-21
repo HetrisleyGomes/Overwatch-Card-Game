@@ -5,7 +5,7 @@
 <!-- TOPO -->
 <div class="header {% if ev%} ev['nome'] {% endif %}">
     <div class="header-item" id="username">
-        <div><img src="{{ url_for('static', filename='player_icons/' + user.profile_img ) }}" loading="lazy"></div>
+        <div><img src="{{ url_for('static', filename='player_icons/' + user.profile_img ) }}" loading="lazy" class="user_icon"></div>
         <div><span>{{ user.nome }}</span></div>
     </div>
     <div class="header-item">
@@ -28,29 +28,52 @@
                 {% endif %}
             </div>
         </div>
-        
-        <div class="header-item settings-container">
-            <button class="settings-button premium-button" id="settings-button">
-                ⚙
-            </button>
 
-            <div class="settings-panel" id="settings-panel">
-                <div class="setting">
-                    <span>Tema</span>
-                    <label class="theme-switch">
-                        <input type="checkbox" id="mode-toggle">
-
-                        <span class="slider">
-                            <span class="icon"></span>
-                        </span>
-                    </label>
+        <div class="header-item">
+            {% if request.endpoint == 'main.home' %}
+              <div class="header-item header-container">
+                <button class="header-button premium-button" id="mail-button">
+                    <img src="../static/extras/envelope-regular-full.svg" alt="mail" class="header_icon">
+                    {% if mail_count %}
+                        <div class="notification">{{ mail_count }}</div>
+                    {% endif %}
+                </button>
+                <div class="mail-panel" id="mail-panel">
+                    {% for mail in mails %}
+                        <div>
+                            {{ mail['title'] }}
+                        </div>
+                        {{ mail|e }}
+                    {% else %}
+                        {{ _('empty_mailbox') }}
+                    {% endfor %}
                 </div>
+              </div>
+            {% endif %}
+            
+            <div class="header-item header-container">
+                <button class="header-button premium-button" id="settings-button">
+                    <img src="../static/extras/gear-solid-full.svg" alt="config" class="header_icon">
+                </button>
 
-                <div class="setting">
-                    <span>Música</span>
-                    <div class="volume-control">
-                        <span>🔊</span>
-                        <input type="range" id="volume-control" min="0" max="100" value="50">
+                <div class="settings-panel" id="settings-panel">
+                    <div class="setting">
+                        <span>Tema</span>
+                        <label class="theme-switch">
+                            <input type="checkbox" id="mode-toggle">
+
+                            <span class="slider">
+                                <span class="icon"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="setting">
+                        <span>Música</span>
+                        <div class="volume-control">
+                            <span>🔊</span>
+                            <input type="range" id="volume-control" min="0" max="100" value="50">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -274,6 +297,25 @@
         document.documentElement.dataset.theme = selectedTheme;
     };
     localStorage.setItem("theme", selectedTheme);
+
+    // mail --------------------------------------
+    const mailButton = document.getElementById("mail-button");
+    const mailPanel = document.getElementById("mail-panel");
+
+    mailButton.addEventListener("click", () => {
+        mailPanel.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (event) => {
+
+        if (
+            !mailPanel.contains(event.target) &&
+            !mailButton.contains(event.target)
+        ) {
+            mailPanel.classList.remove("open");
+        }
+
+    });
 
     initializeTooltips()
 </script>
