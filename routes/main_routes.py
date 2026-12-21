@@ -25,7 +25,6 @@ def inject_translations():
 # Rota principal ========================================
 @main.route('/')
 def home():
-    print("veio?")
     lang = session["lang"]
     user = g.user
     data = load_home_data(user, lang)
