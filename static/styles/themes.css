@@ -136,8 +136,6 @@
 }
 
 :root[data-theme="anubis_temple-theme"] {
-  --fixed-color-2: #ffe480;
-
   --main-color: #d9bb63;
   --main-dark-color: #b08b33;
   --main-light-color: #ffe480;
@@ -212,8 +210,6 @@
 }
 
 :root[data-theme="hanamura-theme"] {
-  --fixed-color-2: #efafc1;
-
   --main-color: #a4c8eb;
   --main-dark-color: #6390c0;
   --main-light-color: #c9def0;

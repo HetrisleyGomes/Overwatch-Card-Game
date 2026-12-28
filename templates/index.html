@@ -3,14 +3,17 @@
 <link rel="stylesheet" href="../static/styles/index.css">
 
 <!-- TOPO -->
-<div class="header {% if ev%} ev['nome'] {% endif %}">
-    <div class="header-item" id="username">
+<div class="header {% if ev%}{{ ev['nome'] }}{% endif %}">
+    <div class="header-section" id="username">
         <div><img src="{{ url_for('static', filename='player_icons/' + user.profile_img ) }}" loading="lazy" class="user_icon"></div>
         <div><span>{{ user.nome }}</span></div>
     </div>
-    <div class="header-item">
-        <div class="header-item" id="streak">{{ _('streak') }} 
-            <div class="strak_box">
+    <div class="header-section">
+        <div class="header-item" id="streak">
+            <span class="streak_text">
+                {{ _('streak') }} 
+            </span>
+            <div class="streak_box">
             {% if user.streak > 1 %}
                 <img src="{{ url_for('static', filename='extras/streak.gif' ) }}" loading="lazy">
             {% else %}
@@ -38,16 +41,10 @@
                         <div class="notification">{{ mail_count }}</div>
                     {% endif %}
                 </button>
-                <div class="mail-panel" id="mail-panel">
-                    {% for mail in mails %}
-                        <div>
-                            {{ mail['title'] }}
-                        </div>
-                        {{ mail|e }}
-                    {% else %}
-                        {{ _('empty_mailbox') }}
-                    {% endfor %}
-                </div>
+                {% with mails=mails %}
+                    {% include 'components/mail_templates.html' %}
+                {% endwith %}
+                
               </div>
             {% endif %}
             
@@ -55,32 +52,18 @@
                 <button class="header-button premium-button" id="settings-button">
                     <img src="../static/extras/gear-solid-full.svg" alt="config" class="header_icon">
                 </button>
-
-                <div class="settings-panel" id="settings-panel">
-                    <div class="setting">
-                        <span>Tema</span>
-                        <label class="theme-switch">
-                            <input type="checkbox" id="mode-toggle">
-
-                            <span class="slider">
-                                <span class="icon"></span>
-                            </span>
-                        </label>
-                    </div>
-
-                    <div class="setting">
-                        <span>Música</span>
-                        <div class="volume-control">
-                            <span>🔊</span>
-                            <input type="range" id="volume-control" min="0" max="100" value="50">
-                        </div>
-                    </div>
-                </div>
+                {% include "components/settings.html" %}
             </div>
         </div>
 
-        <div class="header-item" id="prisms">{{ _('prisms') }}: <div class="points_box"><span id="prismas">{{ user.impetos }}</span></div></div>
-        <div class="header-item" id="points">{{ _('points') }}: <div class="points_box"><span id="pontos">{{ user.pontos }}</span></div></div>
+        <div class="header-item header-item-p" id="prisms">
+            {{ _('prisms') }}: 
+            <div class="points_box"><span id="prismas">{{ user.impetos }}</span></div>
+        </div>
+        <div class="header-item header-item-p" id="points">
+            {{ _('points') }}: 
+            <div class="points_box"><span id="pontos">{{ user.pontos }}</span></div>
+        </div>
     </div>
 </div>
 
@@ -100,7 +83,7 @@
 
 <div id="help-modal">
     <div class="help-window">
-        <button class="help-close" onclick="closeHelp()">✕</button>
+        <button class="modal-close" onclick="closeHelp()">✕</button>
         <h2 id="help-title">{{ global_tips['title'] }}</h2>
         <div id="help-content" style="white-space: pre-line;">{{ global_tips['content'] }}</div>
     </div>
@@ -191,44 +174,6 @@
     };
 
 
-    // configs ---------------------------------------------
-    const settingsButton = document.getElementById("settings-button");
-    const settingsPanel = document.getElementById("settings-panel");
-
-    settingsButton.addEventListener("click", () => {
-        settingsPanel.classList.toggle("open");
-    });
-
-    document.addEventListener("click", (event) => {
-
-        if (
-            !settingsPanel.contains(event.target) &&
-            !settingsButton.contains(event.target)
-        ) {
-            settingsPanel.classList.remove("open");
-        }
-
-    });
-
-    // modo noturno -----------------------------------------
-    const toggle = document.getElementById("mode-toggle");
-
-    toggle.addEventListener("change", () => {
-        document.documentElement.dataset.mode =
-            toggle.checked
-                ? "dark"
-                : "light";
-
-        localStorage.setItem(
-            "mode",
-            document.documentElement.dataset.mode
-        );
-    });
-
-    const mode = localStorage.getItem("mode") || "light";
-    document.documentElement.dataset.mode = mode;
-    toggle.checked = mode === "dark";
-
     // musica ------------------------------------------
     const music = document.getElementById("background-music");
     const volumeControl = document.getElementById("volume-control");
@@ -297,25 +242,6 @@
         document.documentElement.dataset.theme = selectedTheme;
     };
     localStorage.setItem("theme", selectedTheme);
-
-    // mail --------------------------------------
-    const mailButton = document.getElementById("mail-button");
-    const mailPanel = document.getElementById("mail-panel");
-
-    mailButton.addEventListener("click", () => {
-        mailPanel.classList.toggle("open");
-    });
-
-    document.addEventListener("click", (event) => {
-
-        if (
-            !mailPanel.contains(event.target) &&
-            !mailButton.contains(event.target)
-        ) {
-            mailPanel.classList.remove("open");
-        }
-
-    });
 
     initializeTooltips()
 </script>

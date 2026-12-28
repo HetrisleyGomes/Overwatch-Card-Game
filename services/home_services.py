@@ -5,7 +5,7 @@ from services.user_service import verify_date, sum_xp
 from services.events_service import get_active_events, get_last_log
 from services.store_services import get_promotion, get_max_vault_infos, get_vault_data_format
 from services.connection_service import get_data_controller
-from services.mail_services import get_unread_count, get_user_notifications
+from services.mail_services import get_unread_count, get_user_notifications, mail_to
 from utils.json_utils import get_global_tips, get_classes_lang
 
 def load_home_data(user, lang):
@@ -18,13 +18,13 @@ def load_home_data(user, lang):
     user_data = ctll.get_user_data(user["id"])
     user_data, was_change = verify_date(user_data, has_event)
     if was_change:
-        ctll.edit_user_data(user["id"], user_data)
+        ctll.edit_user_data(user_data)
         pass
 
+    #mail_to(user['id'], "other", lang, {'sender_id': 0, 'sender_name': 'System'}, {"br": "teste", "en": "test"} )
     # Informações de página
     vault = get_max_vault_infos()
     user = { **user, **user_data }
-
     return {
         "user": user,
         "semana": floor(user_data["streak"] / 7),
@@ -49,7 +49,7 @@ def load_pack_data(user, lang):
     xp_gained = session.pop("xp_obtido")
     sets, sets_points = session.pop("sets")
 
-    user, level_uped = sum_xp(user, xp_gained)
+    user_data, level_uped = sum_xp(user_data, xp_gained)
     classes_tips = get_classes_lang(lang)
 
     return {

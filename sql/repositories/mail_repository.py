@@ -1,4 +1,5 @@
 from psycopg2.extensions import connection
+from psycopg2.extras import Json
 
 class MailRepository:
     def __init__(self, conn: connection):
@@ -7,27 +8,34 @@ class MailRepository:
     # Cartas ------------------
     def send_mail(self, content):
         cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            INSERT INTO "user_inbox"
-                (user_id, type, title, message, data)
-            VALUES (%s, %s, %s, %s, %s)
-            """, (
-            content["user_id"],
-            content["type"],
-            content["title"],
-            content["message"],
-            content["data"]
+        try:
+            cursor.execute(
+                """
+                INSERT INTO "user_inbox"
+                    (user_id, type, title, message, data)
+                VALUES (%s, %s, %s, %s, %s)
+                """,
+                (
+                    content["user_id"],
+                    content["type"],
+                    content["title"],
+                    content["message"],
+                    Json(content["data"])
+                )
             )
-        )
-        self.__conn.commit()
-        cursor.close()
+
+            self.__conn.commit()
+        except Exception:
+            self.__conn.rollback()
+            raise
+        finally:
+            cursor.close()
 
     def get_mail_box(self, user_id):
         cursor = self.__conn.cursor()
         cursor.execute(
             """
-            SELECT (user_id, type, title, message, data, is_read, created_at)
+            SELECT user_id, type, title, message, data, is_read, created_at, id
             FROM "user_inbox"
             WHERE user_id = %s
 
@@ -36,6 +44,22 @@ class MailRepository:
             )
         )
         data = cursor.fetchall()
+        cursor.close()
+        return data
+
+    def get_mail(self, mail_id):
+        cursor = self.__conn.cursor()
+        cursor.execute(
+            """
+            SELECT user_id, type, title, message, data, is_read, created_at, id
+            FROM "user_inbox"
+            WHERE id = %s
+
+            """, (
+                mail_id,
+            )
+        )
+        data = cursor.fetchone()
         columns = [col[0] for col in cursor.description]
         cursor.close()
         return data, columns

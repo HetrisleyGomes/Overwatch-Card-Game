@@ -47,7 +47,7 @@ class UserDataRepository:
         cursor.close()
         return data, columns
     
-    def edit_user_data(self, user_id, user):
+    def edit_user_data(self, user):
         cursor = self.__conn.cursor()
         cursor.execute(
             """
@@ -83,7 +83,7 @@ class UserDataRepository:
                 user["has_already_get_daily_bonus"],
                 user["packs_evento"],
                 user["bloqueio_ofensiva"],
-                user_id
+                user['user_id']
             )
         )
         self.__conn.commit()
@@ -159,3 +159,16 @@ class UserDataRepository:
         )
         self.__conn.commit()
         cursor.close()
+
+    def get_points(self, user_id):
+        cursor = self.__conn.cursor()
+        cursor.execute(
+            """
+            SELECT "pontos"
+            FROM "user_data"
+            WHERE user_id = %s
+            """,
+            (user_id,),
+        )
+        data = cursor.fetchone()
+        return data[0]

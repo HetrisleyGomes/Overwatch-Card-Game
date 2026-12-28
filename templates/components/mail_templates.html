@@ -1,0 +1,228 @@
+<div class="mail-panel" id="mail-panel">
+    {% if mails %}
+        {% if mails|length > 1 %}
+            <div class="mail-panel-header">
+                <button class="mail-button-superior" onclick="checkAllMail()">Marcar todos como visto</button>
+                <button class="mail-button-superior" onclick="deleteAllMail()">Apagar todos</button>
+            </div>
+        {% endif %}
+        
+        {% for mail in mails %}
+            <div class="mail-item {% if mail['is_read'] %}readed{% endif %}" id="mail-{{ mail['id'] }}">
+                <div class="mail-part">
+                    {{ mail['title'] }} 
+                </div>
+                <div class="mail-part">
+                    <button class="mail-button" id="button_view" data-mail='{{ mail | tojson | forceescape }}' onclick="openMail(this)">
+                        <img src="{{ url_for('static', filename='extras/eye-solid-full.svg' ) }}" loading="lazy" class="img-icon">
+                    </button>
+                    <button class="mail-button" onclick="checkMail({{ mail['id'] }}, this)" {% if mail['is_read'] %}disabled{% endif %} id="mark-view">
+                        {% if mail['is_read'] %}
+                            <img src="{{ url_for('static', filename='extras/check-double-solid-full.svg' ) }}" loading="lazy" class="img-icon">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='extras/check-solid-full.svg' ) }}" loading="lazy" class="img-icon">
+                        {% endif %}                        
+                    </button>
+                    <button class="mail-button" id="button_delete" onclick="deleteMail({{ mail['id'] }}, this)">
+                        <img src="{{ url_for('static', filename='extras/trash-can-solid-full.svg' ) }}" loading="lazy" class="img-icon">
+                    </button>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        {{ _('empty_mailbox') }}
+    {% endif %}
+</div>
+
+<div id="mail-modal">
+    <div class="mail-window">
+        <button class="modal-close" onclick="closeMail()">✕</button>
+        <h2 id="mail-title">title</h2>
+        <h4 id="mail-metadata">title</h4>
+        <div id="mail-content">content</div>
+        <button id="modal-mail-button" class="mail-button" onclick="markModalMailAsRead()">
+            <img src="{{ url_for('static', filename='extras/check-solid-full.svg' ) }}" loading="lazy" class="img-icon">
+        </button>
+    </div>
+</div>
+
+<script>
+    const CHECK_ICON_URL = "{{ url_for('static', filename='extras/check-double-solid-full.svg' ) }}";
+    // mail --------------------------------------
+    const mailButton = document.getElementById("mail-button");
+    const mailPanel = document.getElementById("mail-panel");
+
+    mailButton.addEventListener("click", () => {
+        mailPanel.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (event) => {
+
+        if (
+            !mailPanel.contains(event.target) &&
+            !mailButton.contains(event.target)
+        ) {
+            mailPanel.classList.remove("open");
+        }
+
+    });
+    // Mail modal -------------------------------------------
+    function openMail(button){
+        const modal = document.getElementById("mail-modal");
+        const mail = JSON.parse(button.dataset.mail);
+        modal.classList.add("show");
+        modal.dataset.mailId = mail.id;
+
+        let formated = "Sender by " + mail.data.sender_name + ", at " + mail.created_at;
+        document.getElementById("mail-title").innerText = mail.title;
+        document.getElementById("mail-content").innerText = mail.message;
+        document.getElementById("mail-metadata").innerText = formated;
+        if (mail.is_read) {
+            document.getElementById("modal-mail-button").disabled = true;
+        } else {
+            document.getElementById("modal-mail-button").disabled = false;
+        }
+    }
+
+    function closeMail(){
+        document.getElementById("mail-modal").classList.remove("show");
+    }
+
+    async function checkMail(mailId, button = null) {
+        try {
+            const response = await fetch(`/check_mail/${mailId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Erro ao processar mensagem.");
+            }
+
+            // Atualiza a interface
+            const mailElement = document.getElementById(`mail-${mailId}`);
+
+            if (mailElement) {
+                mailElement.classList.add("readed");
+            }
+
+            // Atualiza o contador de mensagens não lidas
+            const unreadCounter = document.getElementById("unread-count");
+
+            if (unreadCounter && result.unread_count !== undefined) {
+                unreadCounter.textContent = result.unread_count;
+            }
+
+            // Atualiza o botão
+            if (button) {
+                button.disabled = true;
+                const icon = button.querySelector("img.img-icon");
+                if (icon) {
+                    icon.src = CHECK_ICON_URL;
+                }
+            }
+
+            if ('item_id' in result){
+                const item_id = result.item_id
+                if (item_id == 1){
+                    const objeto = document.getElementById("pontos");
+                    let pontos = parseInt(objeto.innerText);
+                    pontos += result.item_value;
+                    objeto.innerText = pontos;
+                } if (item_id == 2){
+                    const objeto = document.getElementById("prisms");
+                    let pontos = parseInt(objeto.innerText);
+                    pontos += result.item_value;
+                    objeto.innerText = pontos;
+                }
+            }
+
+            return result;
+
+        } catch (error) {
+            console.error("Erro ao marcar mensagem como lida:", error);
+            alert(error.message);
+            return null;
+        }
+    }
+    async function markModalMailAsRead() {
+        const modal = document.getElementById("mail-modal");
+        const mailId = modal.dataset.mailId;
+
+        if (!mailId) return;
+
+        const result = await checkMail(mailId);
+
+        if (result) {
+            modal.style.display = "none";
+        }
+    }
+    
+    async function deleteMail(mailId, button = null) {
+        try {
+            const response = await fetch(`/delete_mail/${mailId}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Erro ao processar mensagem.");
+            }
+            const unreadCounter = document.getElementById("unread-count");
+
+            if (unreadCounter && result.unread_count !== undefined) {
+                unreadCounter.textContent = result.unread_count;
+            }
+            const mailElement = document.getElementById(`mail-${mailId}`);
+
+            if (mailElement) {
+                mailElement.remove();
+            }
+        } catch (error) {
+            console.error("Erro ao deletar:", error);
+            alert(error.message);
+        }
+    }
+
+    async function checkAllMail(){
+        try {
+            const response = await fetch(`/check_all_mails`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Erro ao processar mensagem.");
+            }
+            recompensas = "Recompensas: \n" + result.rewards
+            if (!alert(recompensas)){window.location.reload()}
+
+        } catch (erro) {
+            console.error("Erro:", error);
+            alert(error.message);
+        }
+    }
+    async function deleteAllMail(){
+        try {
+            const response = await fetch(`/delete_all_mails`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            window.location.reload();
+        } catch (erro) {
+            console.error("Erro:", error);
+            alert(error.message);
+        }
+    }
+    </script>

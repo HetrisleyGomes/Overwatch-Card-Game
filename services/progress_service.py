@@ -55,7 +55,7 @@ def registry_cards(cartas, rarity, user_id):
 
     
     user_data["pontos"] += pontos
-    ctll_data.edit_user_data(user_id, user_data)
+    ctll_data.edit_user_data(user_data)
     session["xp_obtido"] = xp
     session["pontos_obtidos"] = pontos
 

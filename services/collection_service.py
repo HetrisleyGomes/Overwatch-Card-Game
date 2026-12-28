@@ -1,5 +1,5 @@
 from utils.json_utils import get_characters, get_sets
-from services.connection_service import get_progress_controller
+from services.connection_service import get_progress_controller, get_data_controller
 
 import random
 
@@ -40,9 +40,10 @@ def check_sets(user_id, lang):
             ctll.set_set(user_id, set_id)
             recompensa = s.get("recompensa", {})
             pontos_sets += recompensa.get("pontos", 0)
-        
 
-    
+        pontos_atuais = get_data_controller().get_points(user_id)
+        pontos_soma = pontos_atuais + pontos_sets
+        get_data_controller().change_points(user_id, pontos_soma)
     return sets_nomes, pontos_sets
 
 def format_inventory(user_id, lang):
@@ -198,7 +199,9 @@ def get_all_cards_by_id(card_id):
     return carta
 
 def format_full_card(card_id, lang):
-    carta = get_all_cards_by_id(card_id)
+    carta = card_id
+    if type(card_id) != dict:
+        carta = get_all_cards_by_id(card_id)
 
     icon_ref = carta.get("icon_ref", False)
     foil = carta.get("foil", False)
