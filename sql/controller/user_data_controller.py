@@ -16,9 +16,15 @@ class UserDataController:
         except Exception as e:
             return str(e)
 
-    def edit_user_data(self, id, user):
+    def get_points(self, user_id):
         try:
-            self.__repository.edit_user_data(id, user)
+            return self.__repository.get_points(user_id)
+        except Exception as e:
+            return str(e)
+
+    def edit_user_data(self, user):
+        try:
+            self.__repository.edit_user_data(user)
             return True
         except Exception as e:
             return str(e)

@@ -169,6 +169,6 @@ def convert_to_new_data_format(user_id):
         
         }
         ctll.create_user(info)
-        result = ctll.edit_user_data(user_id, old_data)
+        result = ctll.edit_user_data(old_data)
         print("Resultado da atualização:", result)
 

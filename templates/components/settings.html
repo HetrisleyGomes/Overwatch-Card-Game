@@ -1,0 +1,61 @@
+<div class="settings-panel" id="settings-panel">
+    <div class="setting">
+        <span>Tema</span>
+        <label class="theme-switch">
+            <input type="checkbox" id="mode-toggle">
+
+            <span class="slider">
+                <span class="icon"></span>
+            </span>
+        </label>
+    </div>
+
+    <div class="setting">
+        <span>Música</span>
+        <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" id="volume-control" min="0" max="100" value="50">
+        </div>
+    </div>
+</div>
+
+<script>
+    // configs ---------------------------------------------
+    const settingsButton = document.getElementById("settings-button");
+    const settingsPanel = document.getElementById("settings-panel");
+
+    settingsButton.addEventListener("click", () => {
+        settingsPanel.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (event) => {
+
+        if (
+            !settingsPanel.contains(event.target) &&
+            !settingsButton.contains(event.target)
+        ) {
+            settingsPanel.classList.remove("open");
+        }
+
+    });
+
+    // modo noturno -----------------------------------------
+    const toggle = document.getElementById("mode-toggle");
+
+    toggle.addEventListener("change", () => {
+        document.documentElement.dataset.mode =
+            toggle.checked
+                ? "dark"
+                : "light";
+
+        localStorage.setItem(
+            "mode",
+            document.documentElement.dataset.mode
+        );
+    });
+
+    const mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.mode = mode;
+    toggle.checked = mode === "dark";
+
+</script>

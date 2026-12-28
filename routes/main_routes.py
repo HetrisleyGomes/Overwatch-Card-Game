@@ -6,6 +6,7 @@ from services.collection_service import check_sets
 from services.inventory_service import user_get_inventory
 from services.translates import get_lang
 from services.home_services import load_home_data, load_pack_data
+from services.mail_services import verify_award, delete_notification, verify_all_awards, delete_all_notification
 
 from utils.json_utils import get_global_tips
 from server import app
@@ -28,7 +29,7 @@ def home():
     lang = session["lang"]
     user = g.user
     data = load_home_data(user, lang)
-
+    
     return render_template('home.html', **data)
 
 # Abrir pacote ========================================
@@ -49,7 +50,6 @@ def open_pack_route():
 
     registry_cards(cartas, pack_type, user["id"])
     sets, points = check_sets(user['id'], lang)
-    user['pontos'] += points
     #update_user(connection, user)
 
     session["ultimo_pack"] = cartas
@@ -111,6 +111,22 @@ def update_theme():
     new_theme = data.get("tema")
     atualizar_tema(session["user_id"], new_theme)
     return {"status": "ok"}
+
+@main.route("/check_mail/<int:mail_id>", methods=["POST"])
+def check_mail(mail_id):
+    return verify_award(mail_id)
+
+@main.route("/delete_mail/<int:mail_id>", methods=["POST"])
+def delete_mail(mail_id):
+    return delete_notification(mail_id)
+
+@main.route("/check_all_mails", methods=["POST"])
+def check_all_mails():
+    return verify_all_awards()
+
+@main.route("/delete_all_mails", methods=["POST"])
+def delete_all_mails():
+    return delete_all_notification()
 
 @main.route("/ping")
 def ping():

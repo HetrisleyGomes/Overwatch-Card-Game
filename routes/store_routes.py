@@ -106,7 +106,7 @@ def buy_store_item():
     if coins > 0 :
         user_data["pontos"] += coins
     
-    ctll.edit_user_data(user["id"], user_data)
+    ctll.edit_user_data(user_data)
 
     return {
         "success": True,
