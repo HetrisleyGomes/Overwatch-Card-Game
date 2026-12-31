@@ -319,9 +319,15 @@ def resolve_battle(room):
         future_attack = effects_continuous.get("ataque futuro", 0)
         revitalize = effects_continuous.get("revitalizar", 0)
         weaken = effects_continuous.get("debilitar", 0)
+        friagem = effect_player.get("friagem", 0)
 
+        if friagem > 0:
+            future_attack = 0
+            weaken = 0
+        
         if not effect_oponent:
             continue
+
         # Prioridade 1:
         ataque_veloz_recebido = effect_oponent.get("golpe veloz", 0)
         # Prioridade 2:

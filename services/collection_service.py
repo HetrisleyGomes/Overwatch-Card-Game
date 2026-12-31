@@ -46,36 +46,6 @@ def check_sets(user_id, lang):
         get_data_controller().change_points(user_id, pontos_soma)
     return sets_nomes, pontos_sets
 
-def format_inventory(user_id, lang):
-    """Formata as cartas do usuário em um dicionário.
-    
-    Keyword arguments:
-    - conn: Conexão com o banco de dados.
-    - user_id: Identificação do usuário.
-    Return: Retorna um dicionário com as cartas.
-    """
-    ctll = get_progress_controller()
-    characters = get_characters()
-
-    personagens_usuario = ctll.get_all_cards_id(user_id)
-
-    cartas_view = []
-
-    for c in characters:
-        possui = c["id"] in personagens_usuario
-        cartas_view.append({**format_full_card(c["id"], lang), "possui": possui})
-
-    return cartas_view
-
-def get_all_cards_formated(lang):
-    characters = get_characters()
-    cartas_view = []
-    
-    for c in characters:
-        cartas_view.append({**format_full_card(c["id"], lang)})
-
-    return cartas_view
-
 def get_user_sets(user_id, lang):
     """Formata os sets e as cartas do usuário em um dicionário.
     
@@ -176,7 +146,40 @@ def format_set_cards(personagens, mapa_characters, lang, personagens_usuario=Non
         cartas.append(carta)
     return cartas
 
-def card_format(card_id, lang):
+def format_inventory(user_id, lang):
+    """Formata as cartas do usuário em um dicionário.
+    
+    Keyword arguments:
+    - conn: Conexão com o banco de dados.
+    - user_id: Identificação do usuário.
+    Return: Retorna um dicionário com as cartas.
+    """
+    ctll = get_progress_controller()
+    characters = get_characters()
+    
+    personagens_usuario = ctll.get_all_cards_id(user_id)
+
+    cartas_view = []
+
+    for c in characters:
+        possui = c["id"] in personagens_usuario
+        cartas_view.append({**format_full_card(c["id"], lang), "possui": possui})
+
+    return cartas_view
+
+def get_all_cards(user_id):
+    return get_progress_controller().get_all_cards_id(user_id)
+
+def get_all_cards_formated(lang):
+    characters = get_characters()
+    cartas_view = []
+    
+    for c in characters:
+        cartas_view.append({**format_full_card(c["id"], lang)})
+
+    return cartas_view
+
+def card_format(card_id, lang, cartas_user = []):
     carta = get_all_cards_by_id(card_id)
     icon_ref = carta.get("icon_ref", False)
     foil = carta.get("foil", False)
@@ -190,6 +193,8 @@ def card_format(card_id, lang):
         'icon_ref': icon_ref,
         'foil': foil
     }
+    if cartas_user:
+        itens['possui'] = carta['id'] in cartas_user
     return itens
 
 def get_all_cards_by_id(card_id):

@@ -72,17 +72,24 @@ class ProgressController:
         except Exception as e:
             return str(e)
     
-    def generate_new_vault(self, user_id, vault_id):
+    def generate_new_vault(self, user_id, vault_id, cartas):
         try:
+            if len(cartas) != 5:
+                raise ValueError("O cofre precisa conter exatamente 5 cartas.")
+
             self.__repository.delete_user_vault(user_id)
-            from services.store_services import get_new_vault
-            cartas = get_new_vault()
             for carta in cartas:
                 self.__repository.set_vault_item(user_id, vault_id, carta)
             data = self.__repository.get_vault_cards(user_id, vault_id)
+            if len(data) != 5:
+                raise ValueError("Não foi possível gerar as 5 cartas.")
+
+            self.__repository.commit()
+
             return data
-        except Exception as e:
-            return str(e)
+        except Exception:
+            self.__repository.rollback()
+            raise
 
     def buy_vault(self, user_id, carta_id):
         try:

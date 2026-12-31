@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, session, g
-from services.collection_service import card_format
+from services.collection_service import card_format, get_all_cards
 from services.progress_service import registry_cards
 from services.store_services import buy_pack_promotion, get_max_vault_infos, get_vault, generate_vault, buy_vault_item, get_vault_data_format, buy_theme, get_store_data
 from services.inventory_service import get_img_logos, get_new_img
@@ -118,6 +118,7 @@ def buy_store_item():
 def maximilien():
     user = g.user
     lang = session['lang']
+    user_data = get_store_data(user, lang)
 
     cards = []
     current_vault = get_max_vault_infos()
@@ -130,15 +131,14 @@ def maximilien():
 
     if len(cards_raw) == 0:
         cards_raw = generate_vault(user['id'], current_vault)
-
+    cartas_atuais = get_all_cards(user['id'])
     for card in cards_raw:
-        data = card_format(card[0], lang)
+        data = card_format(card[0], lang, cartas_atuais)
         data['has_purshased'] = card[1]
         cards.append(data)
 
     vault_data = get_vault_data_format(current_vault)
-    global_tips = get_global_tips(lang, 'vault')
-    return render_template('vault.html', user = user, cartas=cards, vault_data=vault_data, lang=lang, global_tips=global_tips)
+    return render_template('vault.html', cartas=cards, vault_data=vault_data, lang=lang, **user_data)
 
 
 @store.route("/comprar-carta-vault", methods=["POST"])

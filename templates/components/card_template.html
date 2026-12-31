@@ -1,0 +1,55 @@
+
+<div class="card-wrapper {% if not carta.possui %}apagada{% endif %}">
+    <div class="card {{ carta.raridade }} {{ carta.classe|lower }} 
+    {{ carta.is_evento }} {% if carta.foil %}foil{% endif %}" 
+    onclick="showCard(this)" data-card-id="{{ carta.id }}">
+
+        <!-- Nome -->
+        <div class="card-nome">
+            {% if carta.possui %}
+            {{ carta.nome }}
+            {% endif %}
+        </div>
+
+        <!-- Imagem -->
+        {% if carta.possui %}
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + carta.img ) }}" loading="lazy">
+                {% if carta.icon_ref %}
+                    <div class="icon_ref" data-tooltip="{{ carta.icon_ref }}">
+                        <img src="{{ url_for('static', filename='icons/' + carta.icon_ref ) }}" loading="lazy">
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='player_icons/logo.png' ) }}" loading="lazy">
+            </div>
+        {% endif %}
+
+        <!-- Classe -->
+        <div class="card-classe">
+            {% if carta.possui %}
+            {{ classes_tips[carta.classe] }} — {{ classes_tips[carta.subclasse] }}
+            {% endif %}
+        </div>
+
+        <!-- Texto -->
+        <div class="card-texto">
+            {% if carta.possui %}
+            <p class="entrada">"{{ carta.entrada }}"</p>
+            <p class="ult">
+                {{ carta.ult_nome }}: {{ carta.ult }}
+            </p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Info abaixo -->
+    <div class="card-info">
+        {% if carta.possui %}
+        <span>{{ carta.nome }}</span>
+        {% endif %}
+    </div>
+</div>

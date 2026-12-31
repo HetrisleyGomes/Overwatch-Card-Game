@@ -140,13 +140,13 @@
     "subclasse": "Tático",
     "lang": {
       "br": {
-        "nome": "Ana: Midnight Sun",
+        "nome": "Ana: Sol Obscuro",
         "entrada": "Eu não vou deixar um mundo partido para trás.",
         "ult_nome": "Nano Boost",
         "ult": "Você está energizado! Vá para o combate!"
       },
       "en": {
-        "nome": "Ana: Sol Obscuro",
+        "nome": "Ana: Midnight Sun",
         "entrada": "I will not leave a broken world behind.",
         "ult_nome": "Nano Boost",
         "ult": "You're powered up, get in there."
@@ -154,6 +154,30 @@
     },
     "raridade": "mitico",
     "img": "Ana_ow_weapon.png"
+  },
+  {
+    "id": "gelido_lamento",
+    "base": "ana",
+    "classe": "Suporte",
+    "subclasse": "Vazio",
+    "lang": {
+      "br": {
+        "nome": "Ana: Gélido lamento",
+        "entrada": "Eu não vou deixar um mundo partido para trás.",
+        "ult_nome": "Nano Boost",
+        "ult": "Você está energizado! Vá para o combate!"
+      },
+      "en": {
+        "nome": "Ana: Frost mourn",
+        "entrada": "I will not leave a broken world behind.",
+        "ult_nome": "Nano Boost",
+        "ult": "You're powered up, get in there."
+      }
+    },
+    "raridade": "lendario",
+    "img": "Ana_ow_frostmourne.png",
+    "icon_ref": "nevasca.png",
+    "evento": "extra"
   },
   {
     "id": "anran_comum",
@@ -233,7 +257,7 @@
         "nome": "Ashe",
         "entrada": "No meu caminho, não fica um pra contar história.",
         "ult_nome": "B.O.B.",
-        "ult": "BOB, faça alguma coisa!"
+        "ult": "Bob! Faz alguma coisa!"
       },
       "en": {
         "nome": "Ashe",
@@ -255,7 +279,7 @@
         "nome": "Contrabandista Intergaláctica",
         "entrada": "Eu sou a última contrabandista espacial que você vai encontrar.",
         "ult_nome": "B.O.B.",
-        "ult": "BOB, faça alguma coisa!"
+        "ult": "Bob! Faz alguma coisa!"
       },
       "en": {
         "nome": "Intergalactic Smuggler",
@@ -277,7 +301,7 @@
         "nome": "Feiticeira",
         "entrada": "Meus ódios, minhas runas.",
         "ult_nome": "B.O.B.",
-        "ult": "Beelzebob, faça alguma coisa!"
+        "ult": "Beelzebob! Faz alguma coisa!"
       },
       "en": {
         "nome": "Warlock",
@@ -299,7 +323,7 @@
         "nome": "Ashe Dourada",
         "entrada": "No meu caminho, não fica um pra contar história.",
         "ult_nome": "B.O.B.",
-        "ult": "BOB, faça alguma coisa!"
+        "ult": "Bob! Faz alguma coisa!"
       },
       "en": {
         "nome": "Ashe: Golden",
@@ -323,7 +347,7 @@
         "nome": "Imperatriz Calamidade",
         "entrada": "Sou a última imperatriz que você irá enfrentar.",
         "ult_nome": "B.O.B.",
-        "ult": "BOB, destrua alguma coisa!"
+        "ult": "Bob! Destrua alguma coisa!"
       },
       "en": {
         "nome": "Calamity Empress",
@@ -336,6 +360,28 @@
     "img": "Ashe_ow_myth.png"
   },
   {
+    "id": "crisalida_sombras",
+    "base": "ashe",
+    "classe": "Dano",
+    "subclasse": "Artilharia",
+    "lang": {
+      "br": {
+        "nome": "Crisálida das Sombras",
+        "entrada": "Sou a última poetisa que você vai enfrentar.",
+        "ult_nome": "B.O.B.",
+        "ult": "Bob! Deslumbra alguma coisa.!"
+      },
+      "en": {
+        "nome": "Shadow Chrysalis",
+        "entrada": "I'm the last songstress you'll ever cross.",
+        "ult_nome": "B.O.B.",
+        "ult": "Bob! Slay somethin'!"
+      }
+    },
+    "raridade": "mitico",
+    "img": "Ashe_ow_myth_2.png"
+  },
+  {
     "id": "rosa_de_chumbo",
     "base": "ashe",
     "classe": "Dano",
@@ -345,7 +391,7 @@
         "nome": "Ashe: Rosa de chumbo",
         "entrada": "No meu caminho, não fica um pra contar história.",
         "ult_nome": "B.O.B.",
-        "ult": "BOB, faça alguma coisa!"
+        "ult": "Bob! Faz alguma coisa!"
       },
       "en": {
         "nome": "Ashe: Lead Rose",
@@ -446,6 +492,28 @@
     },
     "raridade": "comum",
     "img": "Bastion_ow.png"
+  },
+  {
+    "id": "bastion_alter",
+    "base": "bastion",
+    "classe": "Dano",
+    "subclasse": "Especialista",
+    "lang": {
+      "br": {
+        "nome": "Bastion Selvagem",
+        "entrada": "(Beeps pensativos)",
+        "ult_nome": "Configuração: Artilharia",
+        "ult": "(Beeps musicais)!"
+      },
+      "en": {
+        "nome": "Wild Bastion",
+        "entrada": "(thoughtful beeps)",
+        "ult_nome": "Configuration: Artillery",
+        "ult": "(musical beeps)!"
+      }
+    },
+    "raridade": "comum",
+    "img": "Bastion_ow_alter.png"
   },
   {
     "id": "bastion_null_sector",
@@ -1282,6 +1350,28 @@
     "icon_ref": "alter.png"
   },
   {
+    "id": "doomfist_formal",
+    "base": "doomfist",
+    "classe": "Tanque",
+    "subclasse": "Elegante",
+    "lang": {
+      "br": {
+        "nome": "Doomfist Formal",
+        "entrada": "Nosso futuro será forjado pelo conflito.",
+        "ult_nome": "Impacto meteoro",
+        "ult": "Impacto meteoro!"
+      },
+      "en": {
+        "nome": "Doomfist",
+        "entrada": "Our future will be forged in conflict.",
+        "ult_nome": "Meteor Strike",
+        "ult": "Meteor Strike!"
+      }
+    },
+    "raridade": "incomum",
+    "img": "Doomfist_ow_formal.png"
+  },
+  {
     "id": "doomfist-quebraossos",
     "base": "doomfist",
     "classe": "Tanque",
@@ -2067,6 +2157,51 @@
     "raridade": "lendario",
     "img": "Hazard_ow_gold.png",
     "golden_weapon": true,
+    "icon_ref": "golden.png"
+  },
+  {
+    "id": "hudson_comum",
+    "base": "hudson",
+    "classe": "Dano",
+    "subclasse": "Especialista",
+    "lang": {
+      "br": {
+        "nome": "Hudson",
+        "entrada": "Sempre há mais para descobrir.",
+        "ult_nome": "Apagão",
+        "ult": "A casa caiu!"
+      },
+      "en": {
+        "nome": "Hudson",
+        "entrada": "There's always more to uncover.",
+        "ult_nome": "Lights Out",
+        "ult": "The jig is up!"
+      }
+    },
+    "raridade": "comum",
+    "img": "Hudson_ow.png"
+  },
+  {
+    "id": "hudson_dourado",
+    "base": "hudson",
+    "classe": "Dano",
+    "subclasse": "Especialista",
+    "lang": {
+      "br": {
+        "nome": "Hudson",
+        "entrada": "Sempre há mais para descobrir.",
+        "ult_nome": "Apagão",
+        "ult": "A casa caiu!"
+      },
+      "en": {
+        "nome": "Hudson",
+        "entrada": "There's always more to uncover.",
+        "ult_nome": "Lights Out",
+        "ult": "The jig is up!"
+      }
+    },
+    "raridade": "lendario",
+    "img": "Hudson_ow_gold.png",
     "icon_ref": "golden.png"
   },
   {
@@ -3444,8 +3579,28 @@
     },
     "raridade": "comum",
     "img": "Moira_ow.png"
-  },
-  {
+  },{
+    "id": "moira_lilith",
+    "base": "moira",
+    "classe": "Suporte",
+    "subclasse": "Vazio",
+    "lang": {
+      "br": {
+        "nome": "Lilith",
+        "entrada": "A humanidade está acorrentada. Eu detenho a chave.",
+        "ult_nome": "Coalecência",
+        "ult": "Submetam-se a sua mãe!"
+      },
+      "en": {
+        "nome": "Lilith",
+        "entrada": "Humanity is shackled. I hold the key.",
+        "ult_nome": "Coalescence",
+        "ult": "Surrender to your mother!"
+      }
+    },
+    "raridade": "lendario",
+    "img": "Moira_ow_lilith.png"
+  },  {
     "id": "moira_dourado",
     "base": "moira",
     "classe": "Suporte",
@@ -3737,6 +3892,28 @@
     },
     "raridade": "lendario",
     "img": "Pharah_ow_hades.png"
+  },
+  {
+    "id": "pharah_inarius",
+    "base": "pharah",
+    "classe": "Dano",
+    "subclasse": "Vazio",
+    "lang": {
+      "br": {
+        "nome": "Inárius",
+        "entrada": "Ataquem dos céus.",
+        "ult_nome": "Bombardeio",
+        "ult": "Bombardeio da profetiza em curso!"
+      },
+      "en": {
+        "nome": "Inarius",
+        "entrada": "Strike from the heavens.",
+        "ult_nome": "Barrage",
+        "ult": "Prophet's barrage incoming!"
+      }
+    },
+    "raridade": "lendario",
+    "img": "Pharah_ow_inarius.png"
   },
   {
     "id": "pharah_dourado",
@@ -4672,7 +4849,7 @@
     "subclasse": "Férias",
     "lang": {
       "br": {
-        "nome": "Sigma Scuba",
+        "nome": "Sigma Mergulhador",
         "entrada": "Por que buscar resposta, quando não sabemos a pergunta?",
         "ult_nome": "Fluxo gravitacional",
         "ult": "O universo canta para mim!"
@@ -5366,6 +5543,29 @@
     },
     "raridade": "comum",
     "img": "Torbjorn_ow.png"
+  },
+  {
+    "id": "torbjorn_magni_diamond",
+    "base": "torbjorn",
+    "classe": "Dano",
+    "subclasse": "Campeão",
+    "lang": {
+      "br": {
+        "nome": "Magni Diamante",
+        "entrada": "Ferramenta na mão; Cabeça a todo vapor.",
+        "ult_nome": "Núcleo fundido",
+        "ult": "Núcleo fundido!"
+      },
+      "en": {
+        "nome": "Magni Diamond",
+        "entrada": "Tools in hand; brain in gear.",
+        "ult_nome": "Molten Core",
+        "ult": "Molten core!"
+      }
+    },
+    "raridade": "incomum",
+    "img": "Torbjorn_ow_diamond_magni.png",
+    "foil": true   
   },
   {
     "id": "torbjorn_engenheiro_espacial",
@@ -6388,6 +6588,28 @@
     "raridade": "legado",
     "img": "Zarya_ow_jade.png",
     "icon_ref": "jade.png"
+  },
+  {
+    "id": "reator_supernova",
+    "base": "zarya",
+    "classe": "Tanque",
+    "subclasse": "Combatente",
+    "lang": {
+      "br": {
+        "nome": "Zarya: Reator de Supernova",
+        "entrada": "Vamos atropelar todos.",
+        "ult_nome": "Fluxo de gravitons",
+        "ult": "Ogon' po gotovnosti!"
+      },
+      "en": {
+        "nome": "Zarya: Nova Reactor",
+        "entrada": "We will crush them!",
+        "ult_nome": "Graviton Surge",
+        "ult": "Ogon' po gotovnosti!"
+      }
+    },
+    "raridade": "mitico",
+    "img": "zarya_ow_myth_weapon.png"
   },
   {
     "id": "zenyatta_comum",

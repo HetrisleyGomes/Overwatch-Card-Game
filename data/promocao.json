@@ -1,5 +1,116 @@
 [
   {
+    "id": "mercy_kits",
+    "lang": {
+      "br": {
+        "nome": "Conjunto Mercy",
+        "description": "Comece o ano completando seu conjunto de Mercy! Pacote especial com: Mercy Coração da misericórdia, Conjuradora, Diabrete, Sigrun, e Vitória alada."
+      },
+      "en": {
+        "nome": "Mercy Set",
+        "description": "Start the year by completing your Mercy set! Special bundle featuring: Mercy Heart of mercy, Conjurer, Imp, Sigrun and Winged victory."
+      }
+    },
+    "value": 700,
+    "buy_with_impeto": false,
+    "inicio": "01-01",
+    "fim": "01-08",
+    "itens": [
+      "mercy_coracao",
+      "mercy_conjuradora",
+      "mercy_diabrete",
+      "mercy_sigrun",
+      "mercy_vitoria_alada"
+    ],
+    "was_points": 0
+  },{
+    "id": "crossover",
+    "lang": {
+      "br": {
+        "nome": "Crossover",
+        "description": "Pacote especial com: Moira Lilith, Pharah Inárius e Torbjörn Magni de diamante."
+      },
+      "en": {
+        "nome": "Crossover",
+        "description": "Special bundle featuring: Moira Lilith, Pharah Inarius and Torbjörn Magni diamond."
+      }
+    },
+    "value": 500,
+    "buy_with_impeto": false,
+    "inicio": "01-08",
+    "fim": "01-15",
+    "itens": [
+      "torbjorn_magni_diamond",
+      "moira_lilith",
+      "pharah_inarius"
+    ],
+    "was_points": 0
+  },{
+    "id": "crossover_ana_w",
+    "lang": {
+      "br": {
+        "nome": "Previsão do tempo: Nevasca a caminho",
+        "description": "Pacote especial com: Ana Gélido lamento e 600 Pontos!"
+      },
+      "en": {
+        "nome": "Weather report: Blizzard is coming",
+        "description": "Special bundle featuring: Ana Frost mourn and 600 Points!"
+      }
+    },
+    "value": 2,
+    "buy_with_impeto": true,
+    "inicio": "01-08",
+    "fim": "01-15",
+    "itens": [
+      "gelido_lamento"
+    ],
+    "was_points": 600
+  },{
+    "id": "omnicos_dourados",
+    "lang":{
+      "br": {
+        "nome": "Omnicos: Dourados",
+        "description": "Pacote especial com: Hudson, Ramattra e Zenyatta todos dourado."
+          },
+      "en": {
+        "nome": "Omnics: Golden",
+        "description": "Special bundle featuring: Hudson, Ramattra and Zenyatta all golden."
+          }
+    },
+    "value": 600,
+    "buy_with_impeto": false,
+    "inicio": "01-15",
+    "fim": "01-22",
+    "itens": [
+      "hudson_dourado",
+      "ramattra_dourado",
+      "zenyatta_dourado"
+    ],
+    "was_points": 0
+  },{
+    "id": "curtindo_verao",
+    "lang":{
+      "br": {
+        "nome": "Curtindo o Verão",
+        "description": "Pacote especial com: Sigma Mergulhador, Churrasqueiro: 76, Wuyang Piscina e Cassidy Salva-vidas."
+          },
+      "en": {
+        "nome": "Summer Days",
+        "description": "Special bundle featuring: Sigma Scuba, Grillmaster: 76, Wuyang Poolside, and Cassidy Lifeguard"
+          }
+    },
+    "value": 600,
+    "buy_with_impeto": false,
+    "inicio": "01-22",
+    "fim": "01-31",
+    "itens": [
+      "sigma_scuba",
+      "soldado_76_churrasqueiro",
+      "wuyang_piscina",
+      "cassidy_salvavidas"
+    ],
+    "was_points": 0
+  },{
     "id": "cacadores",
     "lang": {
       "br": {
@@ -11,8 +122,6 @@
         "description": "Special bundle featuring: Baptiste Bounty Hunter, Cassidy Van Helsing, Hanzo Okami, Sombra Demon Hunter and Widowmaker Huntress."
       }
     },
-    "nome": "Caçada fatal",
-    "description": "Pacote especial com: Cassidy: Van Helsing, Hanzo: Okami, Sombra: Caçadora de demônio e Widowmaker: Caçadora.",
     "value": 300,
     "buy_with_impeto": false,
     "inicio": "04-20",
@@ -84,8 +193,6 @@
         "description": "Special bundle featuring: Pharah Hades, Mercy Winged Victory, e Widowmaker Medusa."
       }
     },
-    "nome": "",
-    "description": "Pacote especial com: Bastion, Doomfist, Orisa, Symmetra e Torbjorn com frases clássicas. +1000 Pontos!",
     "value": 3,
     "buy_with_impeto": true,
     "inicio": "05-18",
@@ -105,11 +212,11 @@
     "lang":{
       "br": {
         "nome": "Defensores Hélix: Dourados",
-        "description": "Pacote especial com: Pharah dourada, Sierra dourada e Soldado: 76 dourado."
+        "description": "Pacote especial com: Pharah, Sierra e Soldado: 76 todos dourados."
           },
       "en": {
         "nome": "Helix Defenders: Golden",
-        "description": "Special bundle featuring: Pharah, Sierra and Soldado: 76 all golden."
+        "description": "Special bundle featuring: Pharah, Sierra and Soldier: 76 all golden."
           }
     },
     "value": 600,
@@ -198,7 +305,7 @@
     "was_points": 0
   },
   {
-    "id": "vishkardourados",
+    "id": "vishkar_dourados",
     "lang": {
       "br": {
         "nome": "Elite Vishkar: Dourados",
@@ -341,7 +448,7 @@
     "was_points": 0
   },
   {
-    "id": "starlight",
+    "id": "starlight_dourados",
     "lang": {
       "br": {
         "nome": "Estrelas cadente: Dourados",
@@ -459,7 +566,7 @@
     ],
     "was_points": 0
   }, {
-    "id": "anima_dourado",
+    "id": "anima_dourados",
     "lang": {
       "br": {
         "nome": "Usuários Anima: Dourados",
@@ -485,11 +592,11 @@
     "lang": {
       "br": {
         "nome": "Defensores Hélix: Dourados",
-    "description": "Pacote especial com: Pharah dourada, Sierra dourada e Soldado: 76 dourado."
+    "description": "Pacote especial com: Pharah, Sierra e Soldado: 76 todos dourados."
       },
       "en": {
         "nome": "Helix Defenders: Golden",
-    "description": "Special bundle featuring: Pharah, Sierra and Soldado: 76 all golden."
+    "description": "Special bundle featuring: Pharah, Sierra and Soldier: 76 all golden."
       }
     },
     "value": 600,
@@ -515,7 +622,7 @@
         "description": "Special bundle featuring: Ashe Intergalactic Smuggler, Baptiste Bounty Hunter, Doomfist Bonebreaker, Torbjorn Starship Engineer, and Winston Extraterrestrial."
       }
     },
-    "value": 1000,
+    "value": 900,
     "buy_with_impeto": false,
     "inicio": "11-01",
     "fim": "11-08",
@@ -562,7 +669,7 @@
         "description": "Special bundle featuring: Ramattra Poseidon, Reinhardt Minotaur, and Roadhog Cyclops."
       }
     },
-    "value": 900,
+    "value": 800,
     "buy_with_impeto": false,
     "inicio": "11-17",
     "fim": "11-24",

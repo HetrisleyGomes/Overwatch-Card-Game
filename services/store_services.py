@@ -88,7 +88,8 @@ def get_vault(user_id, vault_atual):
 
 def generate_vault(user_id, vault_atual):
     ctll = get_progress_controller()
-    return ctll.generate_new_vault(user_id, vault_atual)
+    cartas = get_new_vault()
+    return ctll.generate_new_vault(user_id, vault_atual, cartas)
 
 def get_new_vault():
     personagens = get_characters()

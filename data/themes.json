@@ -87,6 +87,23 @@
         "unlock": {
             "type": "purchase"
         }
+    },{
+        "id": "newqueen-theme",
+        "lang": {
+            "br":{
+                "nome": "Nova Queen Street",
+                "descricao": "Avance pelo frio aconchegante de Nova Queen Street." 
+            }, "en":{
+                "nome": "New Queen Street",
+                "descricao": "Make your way through the cozy chill of New Queen Street."
+            }
+        },
+        "price": 2000,
+        "rarity": "comum",
+        "preview": "#d65d6d",
+        "unlock": {
+            "type": "purchase"
+        }
     },
     {
         "id": "anubis_temple-theme",

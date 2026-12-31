@@ -34,6 +34,7 @@
             </div>
         </div>
 
+        <!-- TEMA -->
         <div>
             <h2>Tema</h2>
             <div class="profile-theme-container">
@@ -47,9 +48,8 @@
                 <div id="dropdown-menu-theme" class="dropdown-content">
                     {% for theme in inv["themes"] %}
                         {% if theme.possui %}
-                        <div class="theme-container">
+                        <div class="theme-container tooltipClass" data-tooltip="{{ theme['lang'][lang]['nome'] }}">
                             <div style="background: {{ theme.preview }}" class="option-theme" onclick="selecionarTheme('{{ theme.id }}')">
-
                             </div>
                         </div>
                         {% endif %}
