@@ -96,7 +96,8 @@ def check_class_and_subclass(carta):
         "ataque futuro": 0,
         "revitalizar": 0,
         "descuido": 0,
-        "debilitar": 0
+        "debilitar": 0,
+        "friagem": 0
     }
 
     match classe:
@@ -140,6 +141,8 @@ def check_class_and_subclass(carta):
                 template["habilidade"] += 1
             case 'anima.png':
                 template["ataque"] += 2
+            case 'nevasca.png':
+                template["friagem"] += 1
 
     match subclasse:
         case 'Incursor':

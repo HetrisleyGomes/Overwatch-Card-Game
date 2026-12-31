@@ -414,6 +414,25 @@
         }
     },
     {
+        "id": "l2-4",
+        "lang": {
+            "br":{
+                "nome": "Ás de Espadas",
+                "descricao": "Prepare-se para a Vendetta!" 
+            }, "en":{
+                "nome": "Ace of Spade",
+                "descricao": "Stand ready for Vendetta!"
+            }
+        },
+        "img": "Ace_spada.png",
+        "price": 500,
+        "rarity": "incomum",
+        "unlock": {
+            "type": "nivel",
+            "value": 2
+        }
+    },
+    {
         "id": "l3-1",
         "lang": {
             "br":{
@@ -547,6 +566,25 @@
         }
     },
     {
+        "id": "l4-4",
+        "lang": {
+            "br":{
+                "nome": "Crisálida",
+                "descricao": "Como eu devo lhe chamar?"
+            }, "en":{
+                "nome": "Chrysalis",
+                "descricao": "What should I call you?"
+            }
+        },
+        "img": "chrysalis.png",
+        "price": 500,
+        "rarity": "incomum",
+        "unlock": {
+            "type": "nivel",
+            "value": 4
+        }
+    },
+    {
         "id": "l5-1",
         "lang": {
             "br":{
@@ -596,6 +634,25 @@
             }
         },
         "img": "Questwatch_Tracer.png",
+        "price": 750,
+        "rarity": "epico",
+        "unlock": {
+            "type": "nivel",
+            "value": 5
+        }
+    },
+    {
+        "id": "l5-4",
+        "lang": {
+            "br":{
+                "nome": "Cinco de copas",
+                "descricao": "Cinco corações, como um!"
+            }, "en":{
+                "nome": "Five of cups",
+                "descricao": "Five hearts, as one!"
+            }
+        },
+        "img": "Five_heart.png",
         "price": 750,
         "rarity": "epico",
         "unlock": {
@@ -892,6 +949,24 @@
             }
         },
         "img": "stadium_icon.png",
+        "price": 750,
+        "rarity": "epico",
+        "unlock": {
+            "type": "nivel",
+            "value": 10
+        }
+    }, {
+        "id": "l10-4",
+        "lang": {
+            "br":{
+                "nome": "Yin Yang",
+                "descricao": "Sinta a dualidade do yin yang!"
+            }, "en":{
+                "nome": "Yin Yang",
+                "descricao": "Feel the duality of yin and yang!"
+            }
+        },
+        "img": "YinYang.png",
         "price": 750,
         "rarity": "epico",
         "unlock": {

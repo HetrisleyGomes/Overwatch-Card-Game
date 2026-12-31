@@ -135,6 +135,44 @@
   --dark-text: var(--main-light-color);
 }
 
+:root[data-theme="newqueen-theme"] {
+/* Interface */
+    --main-color: #6397bd;
+    --main-dark-color: #4d7ea3;
+    --main-light-color: #98cbeb;
+    --darkest-color: #2b597c;
+
+    /* Neutros */
+    --cinza: #718795;
+    --cinza-claro: #cbd9e2;
+
+    /* Texto */
+    --dark-text: #263e50;
+    --light-text: #f8fcff;
+
+    /* Barras de XP */
+    --xp-color-1: #a8e5d2;
+    --xp-color-2: #55b99e;
+
+    /* Cores auxiliares */
+    --blue-extra-color: #79c9ed;
+    --green-extra-color: #8dbb9a;
+    --notification-color: #ce1d49;
+
+    /* Buttons */
+    --button: linear-gradient(
+        135deg,
+        #ff5861,
+        #d65d6d
+    );
+
+    --button-hover: linear-gradient(
+        135deg,
+        #ee94a1,
+        #ac2544
+    );
+}
+
 :root[data-theme="anubis_temple-theme"] {
   --main-color: #d9bb63;
   --main-dark-color: #b08b33;

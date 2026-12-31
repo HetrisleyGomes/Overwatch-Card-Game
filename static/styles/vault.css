@@ -1,5 +1,6 @@
 .main {
-    background: linear-gradient(0, var(--notification-color), var(--main-light-color) 30%, var(--main-dark-color))
+    background: linear-gradient(0, var(--notification-color), var(--main-light-color) 30%, var(--main-dark-color));
+    color: var(--light-text);
 }
 .title, .subtitle {
     text-align: left;
@@ -7,7 +8,6 @@
     margin-bottom: 10px;
     text-align: left;
     padding-left: 8vw;
-    color: var(--light-text);
 }
 .subtitle {
     margin-top: 10px;
@@ -30,7 +30,7 @@
     flex-direction: column;
     background: linear-gradient(0, var(--darkest-color), var(--main-color) 35%);
     box-shadow: 0 5px 4px 0px black;
-
+    position: relative;
 }
 .card-slot:hover {
     transform: scale(1.075);
@@ -40,17 +40,11 @@
     from { box-shadow: 0 0 10px var(--event-rarity); }
     to { box-shadow: 0 0 15px var(--lendario-rarity); }
 }
-.lendario {
-    border-color: var(--lendario-rarity);
-    color: var(--lendario-rarity);
-}
 .legado {
-    border-color: var(--legado-rarity);
-    color: var(--legado-rarity);
+    border-color: #009529;
 }
 .mitico {
-    border-color: var(--mitico-rarity);
-    color: var(--mitico-rarity);
+    border-color: #c1269a;
 }
 
 .card-area {
@@ -72,6 +66,16 @@
     color: var(--light-text);
     text-shadow: 0 0 2px black;
     padding: 4px;
+}
+.carta_novidade{
+    background-color: var(--notification-color);
+    font-size: small;
+    padding: 4px 2px;
+    border-radius: 16px 0 0 0;
+    width: 80%;
+    margin-left: auto;
+    position: absolute;
+    top: 0;
 }
 .item_button {
     background-color: var(--lendario-rarity);
@@ -112,6 +116,9 @@
 }
 
 @media (max-width: 1380px){
+    .main {
+        min-height: 120vh;
+    }
     .max-img {
         right: 10px;
         bottom: 15vh;
@@ -140,10 +147,6 @@
 }
 
 @media (max-width: 768px) {
-.main {
-    min-height: 118vh;
-}
-
 .card-slot {
     width: 25vw;
     height: 38vh;

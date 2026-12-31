@@ -42,7 +42,7 @@
                     {% endif %}
                 </button>
                 {% with mails=mails %}
-                    {% include 'components/mail_templates.html' %}
+                    {% include 'components/mail_template.html' %}
                 {% endwith %}
                 
               </div>
@@ -52,7 +52,7 @@
                 <button class="header-button premium-button" id="settings-button">
                     <img src="../static/extras/gear-solid-full.svg" alt="config" class="header_icon">
                 </button>
-                {% include "components/settings.html" %}
+                {% include "components/settings_template.html" %}
             </div>
         </div>
 

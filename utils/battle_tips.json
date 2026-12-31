@@ -54,7 +54,8 @@
         "jade.png": "Arma de Esmeralda: Revitalizar (Dobra a sua cura no próximo turno)",
         "hard_light.png": "Luz sólida: Escudo x1",
         "losmuertos.png": "Los muertos: Habilidade x1",
-        "anima.png": "Presa de Anima: Ataque x2."
+        "anima.png": "Presa de Anima: Ataque x2.",
+        "nevasca.png": "Frente fria: Friagem x1 (Protege contra 'Ataque futuro' e efeito de 'Debilitar')"
     },
     "en":{
         "Tanque": "Tank: Shield x3, Attack x1",
@@ -111,6 +112,7 @@
         "jade.png": "Jade Weapon: Revitalize (Doubles your healing on the next turn)",
         "hard_light.png": "Hard Light: Shield x1",
         "losmuertos.png": "Los muertos: Ability x1",
-        "anima.png": "Anima Fang: Attack x2."
+        "anima.png": "Anima Fang: Attack x2.",
+        "nevasca.png": "Weather report: Chill x1 (Protects against 'future attacks' and the 'Weaken' effect)"
     }
 }

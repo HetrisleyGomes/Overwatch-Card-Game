@@ -142,7 +142,6 @@ body {
 
 /* BOTÕES */
 .buttons {
-    margin-top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -170,6 +169,9 @@ body {
 }
 /* RESPONSIVIDADE ========================== */
 @media (max-width: 1130px){
+    .packs {
+        height: 40vh;
+    }
     .pack {
         width: 130px;
         height: 180px;
@@ -180,7 +182,6 @@ body {
     }
 }
 @media (max-width: 768px) {
-    /* BOTÕES */
     .buttons {
         width: 60vw;
     }

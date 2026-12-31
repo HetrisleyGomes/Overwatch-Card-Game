@@ -14,6 +14,9 @@
       "ana_ra",
       "sol_obscuro"
     ],
+    "other_personagens": [
+      "gelido_lamento"
+    ],
     "recompensa": {
       "pontos": 100
     },
@@ -46,6 +49,7 @@
       "ashe_warlock",
       "ashe_dourado",
       "imperatriz_calamidade",
+      "crisalida_sombras",
       "rosa_de_chumbo"
     ],
     "recompensa": {
@@ -75,6 +79,7 @@
     },
     "personagens": [
       "bastion_comum",
+      "bastion_alter",
       "bastion_null_sector",
       "bastion_kishin",
       "bastion_dourado",
@@ -199,6 +204,7 @@
     "personagens": [
       "doomfist_comum",
       "doomfist_nova_evolucao",
+      "doomfist_formal",
       "doomfist-quebraossos",
       "comandante_ataque",
       "doomfist_dourado",
@@ -219,6 +225,7 @@
     },
     "personagens": [
       "echo_comum",
+      "echo_automata",
       "echo_furtividade",
       "echo_dourado"
     ],
@@ -307,6 +314,20 @@
     "personagens": [
       "hazard_comum",
       "hazard_dourado"
+    ],
+    "recompensa": {
+      "pontos": 100
+    }
+  },
+  {
+    "id": "hudson",
+    "lang":{
+      "br": {"nome":"Hudson"},
+      "en": {"nome":"Hudson"}
+    },
+    "personagens": [
+      "hudson_comum",
+      "hudson_dourado"
     ],
     "recompensa": {
       "pontos": 100
@@ -518,6 +539,7 @@
     },
     "personagens": [
       "moira_comum",
+      "moira_lilith",
       "moira_dourado",
       "moira_mademynight",
       "invocadora_ancestral"
@@ -557,6 +579,7 @@
       "pharah_comum",
       "pharah_mechaqueen",
       "pharah_hades",
+      "pharah_inarius",
       "pharah_dourado",
       "pharah_legado"
     ],
@@ -793,6 +816,7 @@
     },
     "personagens": [
       "torbjorn_comum",
+      "torbjorn_magni_diamond",
       "torbjorn_engenheiro_espacial",
       "torbjorn_dourado",
       "torbjorn_legado"
@@ -834,7 +858,9 @@
     },
     "personagens": [
       "vendetta_comum",
-      "vendetta_dourado",
+      "vendetta_dourado"
+    ],
+    "other_personagens":[
       "vendetta_anima_fang"
     ],
     "recompensa": {
@@ -940,7 +966,8 @@
       "zarya_comum",
       "talon_zarya",
       "zarya_dourado",
-      "zarya_legado"
+      "zarya_legado",
+      "reator_supernova"
     ],
     "recompensa": {
       "pontos": 100
@@ -1072,8 +1099,7 @@
       "en": {"nome":"Omnics"}
     },
     "personagens": [
-      "bastion_comum",
-      "orisa_comum",
+      "hudson_comum",
       "shion_comum",
       "ramattra_comum",
       "zenyatta_comum"
@@ -1313,13 +1339,12 @@
       "en": {"nome":"Champions"}
     },
     "personagens": [
+      "torbjorn_magni_diamond",
+      "zenyatta_djinnyatta",
       "reinhardt_gridironhardt",
-      "zenyatta_djinnyatta" ,
       "dva_cruzador",
       "kiriko_bruxa",
-      "rainha_junker_executora",
-      "torbjorn_engenheiro_espacial",
-      "winston_extraterreste"
+      "rainha_junker_executora"
     ],
     "recompensa": {
       "pontos": 300
@@ -1592,8 +1617,8 @@
       "en": {"nome":"Pantheon of Monsters"}
     },
     "personagens": [
-      "reinhardt_minotauro",
       "roadhog_ciclope",
+      "reinhardt_minotauro",
       "widowmaker_medusa"
     ],
     "recompensa": {
@@ -1674,8 +1699,24 @@
       "pontos": 600
     }
   },
-  
-   {
+  {
+    "id": "crossover",
+    "lang":{
+      "br": {"nome":"Frente Fria"},
+      "en": {"nome":"Weather Report"}
+    },
+    "personagens": [
+      "torbjorn_magni_diamond",
+      "moira_lilith",
+      "pharah_inarius"
+    ],
+    "other_personagens": [
+      "gelido_lamento"
+    ],
+    "recompensa": {
+      "pontos": 600
+    }
+  }, {
     "id": "mirror",
     "lang":{
       "br": {"nome":"Mirrorwatch"},
@@ -1723,6 +1764,7 @@
       "genji_dourado",
       "hanzo_dourado",
       "hazard_dourado",
+      "hudson_dourado",
       "illari_dourado",
       "jetpack_cat_dourado",
       "junkrat_dourado",
@@ -1906,6 +1948,7 @@
       "a-7000_Wargod",
       "ana_ra",
       "imperatriz_calamidade",
+      "crisalida_sombras",
       "pistoleiro_divino",
       "horang",
       "titan_magma",
@@ -1962,7 +2005,8 @@
       "demonio_aprisionado",
       "cristal_eterno",
       "libertacao",
-      "dame_chance"
+      "dame_chance",
+      "reator_supernova"
     ],
     "recompensa": {
       "pontos": 4000
