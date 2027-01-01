@@ -10,9 +10,7 @@ class UserDataController:
         
     def get_user_data(self, id):
         try:
-            cursor, columns = self.__repository.get_user_data(id)
-            data = self.dict_convert(cursor, columns)
-            return data
+            return self.__repository.get_user_data(id)
         except Exception as e:
             return str(e)
 

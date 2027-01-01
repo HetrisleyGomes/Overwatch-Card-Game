@@ -21,7 +21,6 @@ def load_home_data(user, lang):
         ctll.edit_user_data(user_data)
         pass
 
-    #mail_to(user['id'], "other", lang, {'sender_id': 0, 'sender_name': 'System'}, {"br": "teste", "en": "test"} )
     # Informações de página
     vault = get_max_vault_infos()
     user = { **user, **user_data }
