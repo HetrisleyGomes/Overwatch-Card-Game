@@ -4,7 +4,7 @@ class UserDataController:
 
     def create_user(self, user):
         try:
-            self.__repository.set_user_data(user)
+            return self.__repository.set_user_data(user)
         except Exception as e:
             return str(e)
         
