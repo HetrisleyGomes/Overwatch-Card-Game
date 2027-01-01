@@ -60,7 +60,6 @@ def open_pack(tipo_pack, lang):
 
         # escolher personagem
         carta = random.choice(possiveis)
-        print(carta)
         formated_carta = format_full_card(carta, lang)
         cartas.append(formated_carta)
 
