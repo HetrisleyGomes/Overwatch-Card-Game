@@ -44,7 +44,7 @@ class UserDataRepository:
         try:
             cursor.execute(
                 """
-                SELECT "user_data", "pontos", "impetos", "xp", "nivel", "ultimo_login", "streak", "packs_diarios_abertos", "contador_packs_comuns", "packs_comprados_comum", "packs_comprados_raro", "packs_comprados_radiante", "has_already_get_daily_bonus", "packs_evento", "bloqueio_ofensiva"
+                SELECT "user_id", "pontos", "impetos", "xp", "nivel", "ultimo_login", "streak", "packs_diarios_abertos", "contador_packs_comuns", "packs_comprados_comum", "packs_comprados_raro", "packs_comprados_radiante", "has_already_get_daily_bonus", "packs_evento", "bloqueio_ofensiva"
                 FROM "user_data"
                 WHERE user_id = %s
                 """,
