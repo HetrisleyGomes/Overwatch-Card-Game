@@ -56,6 +56,8 @@ def authenticate_user():
         
 @auth.route("/login", methods=["GET", "POST"])
 def login():
+    convert_to_new_data_format()
+
     if request.method == "POST":
         email = request.form.get("email")
         password = str(request.form.get("senha"))
@@ -74,7 +76,6 @@ def login():
             session["user_id"] = user["id"]
             session["user"] = ctll.get_user(user["id"])
             session["lang"] = user["language"]
-            convert_to_new_data_format(user["id"])
             return redirect(url_for("main.home"))
         
     return render_template("login.html")
@@ -149,26 +150,56 @@ def delete_account():
     session.clear()
     return redirect(url_for('auth.login'))
 
-def convert_to_new_data_format(user_id):
+def convert_to_new_data_format():
     ctll = get_data_controller()
-    user_data = ctll.get_user_data(user_id)
-    if (user_data == "'NoneType' object is not iterable"):
-        from sql.connection import get_db_connection
-        from sql.controller.user_controller_copy import UserController
-        from sql.repositories.user_repository_copy import UserRepository
-        
+
+    from sql.connection import get_db_connection
+    from sql.controller.user_controller_copy import UserController
+    from sql.repositories.user_repository_copy import UserRepository
+
+    for i in range(2, 13):
+
         conn = get_db_connection()
+
         if conn is None:
             raise ConnectionError("Erro de conexão.")
 
-        old_data = UserController(UserRepository(conn)).get_user(user_id)
-        info = {
-            "user_id": user_id,
-            "ultimo_login": datetime.now().strftime("%Y-%m-%d"),
-            "packs_evento": 0
-        
-        }
-        ctll.create_user(info)
-        result = ctll.edit_user_data(old_data)
-        print("Resultado da atualização:", result)
+        try:
+            old_data = UserController(
+                UserRepository(conn)
+            ).get_user(i)
+            print("old data")
+            print(old_data)
+            if old_data is None:
+                print(f"Usuário {i} não encontrado.")
+                continue
+
+            info = {
+                "user_id": i,
+                "ultimo_login": datetime.now().strftime("%Y-%m-%d"),
+                "packs_evento": 0
+            }
+            print("Antes do create:", ctll._UserDataController__conn.closed)
+            result = ctll.create_user(info)
+            print("Depois do create:", ctll._UserDataController__conn.closed)
+            print("Resultado create:", result)
+            if isinstance(result, str):
+                raise Exception(result)
+
+            result = ctll.edit_user_data(old_data)
+            print("Depois do edit:", ctll._UserDataController__conn.closed)
+            print("Resultado edit:", result)
+            if isinstance(result, str):
+                raise Exception(result)
+
+            conn.commit()
+
+            print(f"Usuário {i} convertido com sucesso!")
+
+        except Exception as e:
+            conn.rollback()
+            print(f"Erro ao converter usuário {i}: {e}")
+
+        finally:
+            conn.close()
 

@@ -6,24 +6,34 @@ class UserRepository:
     
     def set_user(self, user):
         cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-               INSERT INTO "user"
-                (nome, email, senha, language, profile_img, theme, codigo_amizade)
+        try:
+            cursor.execute(
+                """
+                INSERT INTO "user"
+                (nome, email, senha, language, ultimo_login,
+                profile_img, theme, codigo_amizade)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-           """, (
-                user["nome"],
-                user["email"],
-                user["senha"],
-                user["lang"],
-                user["ultimo_login"],
-                'logo.png',
-                'default-theme',
-                '000000',
+                """,
+                (
+                    user["nome"],
+                    user["email"],
+                    user["senha"],
+                    user["lang"],
+                    user["ultimo_login"],
+                    "logo.png",
+                    "default-theme",
+                    "000000"
+                )
             )
-        )
-        self.__conn.commit()
-        cursor.close()
+            self.__conn.commit()
+            return True
+
+        except Exception:
+            self.__conn.rollback()
+            raise
+
+        finally:
+            cursor.close()
 
     def get_all_users(self):
         cursor = self.__conn.cursor()
@@ -39,18 +49,23 @@ class UserRepository:
     
     def get_user(self, user_id):
         cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            SELECT "id", "nome", "language", "profile_img", "theme","codigo_amizade"
-            FROM "user"
-            WHERE id = %s
-            """,
-            (user_id,),
-        )
-        data = cursor.fetchone()
-        columns = [col[0] for col in cursor.description]
-        cursor.close()
-        return data, columns
+        try:
+            cursor.execute(
+                """
+                SELECT "id", "nome", "language", "profile_img", "theme","codigo_amizade"
+                FROM "user"
+                WHERE id = %s
+                """,
+                (user_id,),
+            )
+            data = cursor.fetchone()
+            if data is None:
+                return None
+            columns = [col[0] for col in cursor.description]
+            cursor.close()
+            return dict(zip(data, columns))
+        finally:
+            cursor.close()
     
     def get_user_battle(self, user_id):
         cursor = self.__conn.cursor()
@@ -112,22 +127,30 @@ class UserRepository:
     
     def edit_user(self, id, user):
         cursor = self.__conn.cursor()
-        cursor.execute(
-            """
-            UPDATE "user"
-            SET nome = %s,
-            profile_img = %s,
-            theme = %s,
-            WHERE id = %s
-            """, (
-                user["nome"],
-                user["profile_img"],
-                user["theme"],
-                id
+        try:
+            cursor.execute(
+                """
+                UPDATE "user"
+                SET nome = %s,
+                    profile_img = %s,
+                    theme = %s
+                WHERE id = %s
+                """, (
+                    user["nome"],
+                    user["profile_img"],
+                    user["theme"],
+                    id
+                )
             )
-        )
-        self.__conn.commit()
-        cursor.close()
+            self.__conn.commit()
+            return cursor.rowcount > 0
+        
+        except Exception:
+            self.__conn.rollback()
+            raise
+
+        finally:
+            cursor.close()
 
     def set_nome(self, id, nome):
         cursor = self.__conn.cursor()
