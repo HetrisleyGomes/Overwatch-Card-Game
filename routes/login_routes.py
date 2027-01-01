@@ -73,6 +73,7 @@ def login():
             session.clear()
             session["user_id"] = user["id"]
             session["user"] = ctll.get_user(user["id"])
+            verificar_chaves(session["user"])
             session["lang"] = user["language"]
             return redirect(url_for("main.home"))
         
@@ -147,3 +148,18 @@ def delete_account():
 
     session.clear()
     return redirect(url_for('auth.login'))
+
+def verificar_chaves(dados, caminho="user"):
+    if isinstance(dados, dict):
+        tipos = {type(chave).__name__ for chave in dados.keys()}
+
+        if len(tipos) > 1:
+            print(f"Chaves com tipos diferentes em {caminho}: {tipos}")
+            print(dados.keys())
+
+        for chave, valor in dados.items():
+            verificar_chaves(valor, f"{caminho}.{chave}")
+
+    elif isinstance(dados, (list, tuple)):
+        for i, valor in enumerate(dados):
+            verificar_chaves(valor, f"{caminho}[{i}]")

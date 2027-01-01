@@ -5,7 +5,7 @@ from services.user_service import verify_date, sum_xp
 from services.events_service import get_active_events, get_last_log
 from services.store_services import get_promotion, get_max_vault_infos, get_vault_data_format
 from services.connection_service import get_data_controller
-from services.mail_services import get_unread_count, get_user_notifications, mail_to
+from services.mail_services import get_unread_count, get_user_notifications
 from utils.json_utils import get_global_tips, get_classes_lang
 
 def load_home_data(user, lang):

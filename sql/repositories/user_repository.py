@@ -63,7 +63,7 @@ class UserRepository:
                 return None
             columns = [col[0] for col in cursor.description]
             cursor.close()
-            return dict(zip(data, columns))
+            return dict(zip(columns, data))
         finally:
             cursor.close()
     
